@@ -1,4 +1,4 @@
-# VitalGuard Pro — Privacy and Intended Use
+# VitalGuard Pro 7.2.1 — privacy and intended use
 
 This is an educational synthetic ICU simulation, not a medical device. Do not enter real patient details, genuine hospital credentials, prescriptions or other sensitive information.
 
