@@ -13,9 +13,11 @@ from fastapi.responses import FileResponse, Response, JSONResponse
 if __package__:
     from .live import router as live_router
     from .hospital import router as hospital_router
+    from .telemetry import router as telemetry_router
 else:
     from live import router as live_router
     from hospital import router as hospital_router
+    from telemetry import router as telemetry_router
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "app" / "src" / "main" / "assets"
@@ -26,10 +28,15 @@ app = FastAPI(title="VitalGuard Pro — synthetic archive", docs_url=None, redoc
 
 app.include_router(live_router)
 app.include_router(hospital_router)
+app.include_router(telemetry_router)
 
 @app.get("/api/version")
 def version():
-    return JSONResponse({"version":"7.2.1","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita"]},headers={"Cache-Control":"no-store"})
+    return JSONResponse({"version":"7.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry"]},headers={"Cache-Control":"no-store"})
+
+@app.get("/telemetry")
+def telemetry_page():
+    return FileResponse(ROOT / "server" / "telemetry.html", headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY"})
 
 @app.get('/hospital')
 def hospital_portal():
