@@ -4,7 +4,7 @@ This is an educational synthetic ICU simulation, not a medical device. Do not en
 
 ## Offline web and Android
 
-The local simulator generates fictional names, ages, condition histories, care activities and vital readings. IndexedDB stores the current simulation, bounded alerts/events and up to 3,600 numeric archive records when available. Device or browser storage can be cleared or evicted. Clear site/app data to remove local records and preferences; this does not remove server records. The sample sign-in is a demonstration gate, not authentication.
+The local simulator generates fictional names, ages, condition histories, care activities and vital readings. IndexedDB may store the current simulation, bounded alerts/events and up to 3,600 numeric archive records when available. Device or browser storage can be cleared or evicted. Clear site/app data to remove local records and preferences; this does not remove server records. The sample sign-in is a demonstration gate, not authentication.
 
 ## Optional numeric archive synchronization
 
