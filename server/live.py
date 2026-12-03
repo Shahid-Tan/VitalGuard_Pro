@@ -16,10 +16,12 @@ from typing import Literal
 if __package__:
     from .live_store import configured_store
     from . import care
+    from .trend_lab import summarize as lab_summary, describe as lab_describe
     from .vita_router import route as vita_intent, general_chat
 else:
     from live_store import configured_store
     import care
+    from trend_lab import summarize as lab_summary, describe as lab_describe
     from vita_router import route as vita_intent, general_chat
 
 router = APIRouter(prefix="/api/v1/live")
@@ -357,6 +359,21 @@ def replay(bed_id:int,request:Request):
         rows=[dict(tick=f["tick"],**p) for f in w.replay for p in f["beds"] if p["id"]==bed_id]
         return JSONResponse(dict(run_id=w.run_id,rows=rows),headers={"Cache-Control":"no-store"})
 
+@router.get("/trend-lab/{bed_id}")
+def trend_lab(bed_id:int,request:Request,language:Literal["en","hi","kn"]="en"):
+    key=key_id(request.headers.get("authorization"))
+    with registry.lock:
+        w=registry.get(key)
+        p=next((p for p in w.beds if p["id"]==bed_id),None)
+        if p is None:
+            raise HTTPException(404,"Virtual bed not active")
+        metrics=lab_summary(p.get("history",[]))
+        return JSONResponse(dict(run_id=w.run_id,tick=w.tick,bed=bed_id,
+            twin_id=p["twin_id"],method="VG-LAB-2 robust descriptive statistics",
+            metrics=metrics,language=language,summary=lab_describe(metrics,language),
+            scope="synthetic educational only; no prediction or clinical interpretation"),
+            headers={"Cache-Control":"no-store"})
+
 def handover(w):
     ordered=sorted(w.beds,key=lambda p:(-p["risk"],p["id"]))
     return dict(run_id=w.run_id,tick=w.tick,generated_at=stamp(),
@@ -420,6 +437,8 @@ def vita(request:Request,q:VitaQuestion):
             reply="You're welcome! Ask me about any fictional patient or their recorded care plan."
         elif match and p is None:
             reply="That virtual bed is not active. Please select an existing bed."
+        elif p and re.search(r"\b(trend lab|statistical trend|unusual pattern)\b",msg):
+            reply=f"Bed {p['id']} at demo tick {w.tick}: "+lab_describe(lab_summary(p.get("history",[])))
         elif schedule_query and p:
             entries=sorted(care.tasks(p,w.tick),key=lambda t:t["due"])
             if re.search(r"meal|breakfast|lunch|dinner",msg):
