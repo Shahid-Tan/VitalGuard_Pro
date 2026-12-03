@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.vitalguard.pro'
+ compileSdk 36
+ buildToolsVersion '35.0.0'
+ defaultConfig {
+   applicationId 'com.vitalguard.pro'
+   minSdk 26
+   targetSdk 36
+   versionCode 8
+   versionName '7.2.1-preview'
+   manifestPlaceholders = [appLabel: 'VitalGuard Pro']
+ }
+ signingConfigs {
+   debug {
+     enableV1Signing = true
+     enableV2Signing = true
+     enableV3Signing = true
+   }
+ }
+ buildTypes {
+   preview {
+     initWith debug
+     applicationIdSuffix '.v721preview'
+     debuggable false
+     signingConfig signingConfigs.debug
+     manifestPlaceholders = [appLabel: 'VitalGuard 7.2.1 Preview']
+   }
+   compat {
+     initWith debug
+     applicationIdSuffix '.installtest'
+     versionNameSuffix '-installtest'
+     debuggable false
+     signingConfig signingConfigs.debug
+     manifestPlaceholders = [appLabel: 'VitalGuard Pro Test']
+   }
+ }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

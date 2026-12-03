@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: vitalguard
+      POSTGRES_USER: vitalguard
+      POSTGRES_PASSWORD: ${VG_POSTGRES_PASSWORD:?Set VG_POSTGRES_PASSWORD in your local environment}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vitalguard -d vitalguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  app:
+    build: .
+    environment:
+      VG_HOSPITAL_SETUP_TOKEN: ${VG_HOSPITAL_SETUP_TOKEN:?Set a random private setup token of at least 32 characters}
+      VG_HOSPITAL_LOCAL_HTTP: '1'
+      VG_LIVE_DATABASE_URL: ${VG_LIVE_DATABASE_URL:?Set a URL-encoded PostgreSQL connection URI}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - archive:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  pgdata:
+  archive:
