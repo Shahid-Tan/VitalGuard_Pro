@@ -14,10 +14,12 @@ if __package__:
     from .live import router as live_router
     from .hospital import router as hospital_router
     from .telemetry import router as telemetry_router
+    from .bench_gateway import router as bench_gateway_router
 else:
     from live import router as live_router
     from hospital import router as hospital_router
     from telemetry import router as telemetry_router
+    from bench_gateway import router as bench_gateway_router
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "app" / "src" / "main" / "assets"
@@ -29,6 +31,11 @@ app = FastAPI(title="VitalGuard Pro — synthetic archive", docs_url=None, redoc
 app.include_router(live_router)
 app.include_router(hospital_router)
 app.include_router(telemetry_router)
+app.include_router(bench_gateway_router)
+
+@app.get('/bench-gateway')
+def bench_gateway_page():
+    return FileResponse(ROOT / 'server' / 'bench_gateway.html', headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'})
 
 @app.get("/api/version")
 def version():
