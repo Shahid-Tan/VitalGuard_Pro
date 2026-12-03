@@ -49,6 +49,10 @@ try:
             page.wait_for_function("document.querySelector('#status').textContent==='disconnected'")
             assert page.locator("#meta").inner_text()=="No current signal"
             post("/devices/bench-1/connection/connect",{})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Mobile overflow'
+            page.locator('#key').fill('wrong')
+            assert page.locator('#registry').inner_text()==''
+            assert page.locator('#device option').count()==0
             assert not errors,errors
             page.close()
         browser.close()

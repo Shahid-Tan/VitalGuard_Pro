@@ -49,3 +49,14 @@ class GatewayTests(unittest.TestCase):
     def test_disabled(self):
         with patch.dict(os.environ,{"VG_BENCH_WRITE_KEY":""}):
             self.assertEqual(self.c.get(self.base+"/devices",headers=self.r).status_code,503)
+
+    def test_latest_and_old_measurement(self):
+        self.assertIsNone(self.c.get(self.path+"/latest",headers=self.r).json()["frame"])
+        f=self.frame()
+        self.assertEqual(self.c.post(self.path+"/ecg",headers=self.w,json=f).status_code,200)
+        self.assertEqual(self.c.get(self.path+"/latest",headers=self.r).json()["frame"],f)
+        g.devices["bench-1"]["measured"]-=6000
+        self.assertIsNone(self.c.get(self.path+"/latest",headers=self.r).json()["frame"])
+        self.assertEqual(len(self.c.get(self.path+"/recording",headers=self.r).json()["frames"]),1)
+    def test_latest_requires_read_key(self):
+        self.assertEqual(self.c.get(self.path+"/latest",headers=self.w).status_code,401)
