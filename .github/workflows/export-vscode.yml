@@ -1,0 +1,20 @@
+name: Export VS Code source snapshot
+on:
+  push:
+    branches: [export-vscode-7-3-0]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b81ad03e6295b93f0f56c6287e9c7b76f5602f28
+      - name: Archive original tracked project files
+        run: git archive --format=zip --prefix=VitalGuard_Pro/ --output=VitalGuard_Pro-source.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VitalGuard-Pro-Complete-Source
+          path: VitalGuard_Pro-source.zip
+          if-no-files-found: error
