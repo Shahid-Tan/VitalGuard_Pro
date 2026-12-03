@@ -7,8 +7,8 @@ android {
    applicationId 'com.vitalguard.pro'
    minSdk 26
    targetSdk 36
-   versionCode 8
-   versionName '7.2.1-preview'
+   versionCode 9
+   versionName '7.3.0-preview'
    manifestPlaceholders = [appLabel: 'VitalGuard Pro']
  }
  signingConfigs {
@@ -21,10 +21,10 @@ android {
  buildTypes {
    preview {
      initWith debug
-     applicationIdSuffix '.v721preview'
+     applicationIdSuffix '.v730preview'
      debuggable false
      signingConfig signingConfigs.debug
-     manifestPlaceholders = [appLabel: 'VitalGuard 7.2.1 Preview']
+     manifestPlaceholders = [appLabel: 'VitalGuard 7.3.0 Preview']
    }
    compat {
      initWith debug

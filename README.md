@@ -58,3 +58,11 @@ python -m uvicorn server.app:app --host 127.0.0.1 --port 8080 --workers 1
 The repository contains a pre-existing project foundation and subsequent incremental improvements. Git commits record actual development history; release identifiers refer to tested source, not a claim that the entire project was created during a particular event. See [engineering handover](docs/CODEX_HANDOVER.md) for historical decisions.
 
 GM University team: Syed Shahid Afridi, Syed GD Maahir, Adnan Raza M.
+
+## 7.3.0 development preview — external live telemetry
+
+A separate /telemetry page accepts numeric bench signals from an external sender and displays incoming values, receipt/sender timestamps, sequence numbers and recent history. Read and write keys are separate. Test sessions are bounded, in-memory and expire after 30 minutes of inactivity. Missing values are blank, and readings become stale after five seconds without fresh data; no synthetic fallback or clinical alerts are applied. The sender is unverified and is not a medical-device integration. Use test/bench signals only, not actual patient information.
+
+For a demonstration, create a workspace on /telemetry and run `python tools/send_bench_telemetry.py --url http://127.0.0.1:8080` locally (HTTPS origin required for a remote host). Enter the private write key when prompted. The sender generates clearly identified synthetic signals. To view the same feed on another browser, enter the read key. An external test device can POST numeric JSON with channel (1–16), sequence (strictly increasing), measured_at_ms (Unix epoch milliseconds), and at least one of hr, spo, sys, dia, temp, rr to /api/v1/telemetry/sample using its write bearer key. No identity fields or real patient records. The receiver retains up to 60 samples per channel and rate-limits ingestion. DELETE /api/v1/telemetry/session with the write key removes the session.
+
+Android 7.3.0-preview (versionCode 9, com.vitalguard.pro.v730preview) includes a browser shortcut to the external telemetry page; the bundled simulator remains offline. Hosted access requires deployment of this new server version. The previously published 7.2.1 APK is still an earlier release. No physical sensors, live hospital feeds or clinical validation have been verified.

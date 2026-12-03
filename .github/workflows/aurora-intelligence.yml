@@ -102,7 +102,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          zip -r VitalGuard-7-Hospital-Web.zip main.py requirements.txt server app/src/main/assets Dockerfile compose.yaml README.md -x '*/__pycache__/*' '*/data/*'
+          zip -r VitalGuard-7-Hospital-Web.zip main.py requirements.txt server tools app/src/main/assets Dockerfile compose.yaml README.md -x '*/__pycache__/*' '*/data/*'
       - uses: actions/upload-artifact@v4
         with:
           name: VitalGuard-7-Hospital-Web

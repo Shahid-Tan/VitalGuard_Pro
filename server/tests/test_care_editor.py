@@ -57,7 +57,7 @@ class CareEditorTests(unittest.TestCase):
             model.assert_not_called()
 
     def test_release_and_full_day_template(self):
-        self.assertEqual(self.c.get("/api/version").json()["version"],"7.2.1")
+        self.assertEqual(self.c.get("/api/version").json()["version"],"7.3.0")
         labels=[a["label"] for a in self.state["beds"][0]["care"]]
         self.assertIn("Demo lunch check",labels)
         self.assertIn("Demo dinner check",labels)
