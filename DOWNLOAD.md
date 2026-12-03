@@ -1,28 +1,26 @@
 # Download VitalGuard Pro
 
-## Current tested preview: 7.2.1
+## Current published preview: 7.3.0
 
-- [Android preview APK and SHA-256 checksum (ZIP)](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833603/artifacts/15710413281)
-- [Complete Python website deployment package (ZIP)](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833603/artifacts/15710912784)
-- [Aurora build and regression checks](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833603)
-- [Cross-platform browser checks](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833669)
-- [Source changes and review](https://github.com/Shahid-Tan/VitalGuard-Pro/pull/7)
+- [Direct Android APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/VitalGuard-Pro-7.3.0-Preview.apk)
+- [SHA-256 checksum](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/SHA256SUMS.txt)
+- [Package metadata](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/package-info.txt)
+- [Release page](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v7.3.0-preview)
+- [Website deployment artifact ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564/artifacts/15714129920)
+- [Backend/browser/Android verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564)
+- [Cross-platform checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351272)
 
-Sign in to an authorized GitHub account to download private Actions artifacts. Extract the Android artifact, then install the APK using the normal Android installer. Extract the outer website artifact to obtain the inner deployable ZIP. Actions artifacts expire according to repository retention settings; 7.2.1 has not been published as a permanent release asset here.
+Extract the outer Actions artifact to obtain the inner website deployment ZIP. Actions artifacts can expire; the release APK is a separate direct asset.
 
-Android preview: versionName 7.2.1-preview, versionCode 8, package com.vitalguard.pro.v721preview, minimum Android 8.0 (API 26), target SDK 36. Debug-signed; a separate preview package avoids overwriting earlier versions. Physical installation and actual microphone/speaker testing are not verified. Keep Play Protect enabled. Check the supplied checksum before installing.
+Android preview: versionName 7.3.0-preview, versionCode 9, package com.vitalguard.pro.v730preview, minimum Android 8.0 (API 26), target SDK 36. Debug-signed with a separate package ID. Keep Play Protect enabled, verify the checksum, and use the normal Android installer. Physical installation and actual microphone/speaker tests remain unverified. On iPhone/iPad use the HTTPS web app, not the APK.
 
-The APK runs the offline synthetic simulator. The connected hospital portal runs separately on a hosted Python server. On iPhone/iPad use the HTTPS web app, not the APK.
+## Website
 
-## Hosted website
+[Open website](https://vitalguard.wasmer.app/) · [Check deployed version](https://vitalguard.wasmer.app/api/version). Expected server version: 7.3.0. A successful GitHub build does not prove public deployment; the host must be updated separately.
 
-- [Existing hosted website](https://vitalguard.wasmer.app/)
-- [Expected release-version endpoint](https://vitalguard.wasmer.app/api/version)
+## Previous releases
 
-The host must return version 7.2.1 and serve the new care interface before it can be called updated. A Ready deployment status alone is insufficient. Hospital administrator activation requires an owner-configured private setup token and persistent storage. See [README](README.md).
+- [7.2.1 preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v7.2.1-preview)
+- [6.1.1 historical release](https://github.com/Shahid-Tan/VitalGuard-Pro/releases/tag/v6.1.1)
 
-## Historical release
-
-[6.1.1 prerelease](https://github.com/Shahid-Tan/VitalGuard-Pro/releases/tag/v6.1.1) is retained as an earlier build, not the current 7.2.1 preview.
-
-Synthetic educational simulation only. No real patient records, clinical prescriptions or medical-device use.
+Educational simulation and external test signals only. No actual patient records, prescriptions or clinical use. [Original project history](SOURCE_HISTORY.md).

@@ -1,48 +1,29 @@
-# VitalGuard Pro 7.2.1 — Intelligent Patient Care
+<div align="center">
 
-GM University · Educational ICU monitoring and care-management prototype.
+# VitalGuard Pro · 7.3.0
 
-**Synthetic training only.** Do not enter real patient information or actual hospital credentials. VitalGuard Pro is not a clinically validated medical device and must not guide clinical decisions.
+### Intelligent ICU Simulation & Live Bench Telemetry
 
-[Download Android and website previews](DOWNLOAD.md) · [Privacy and intended use](PRIVACY.md) · [Engineering handover](docs/CODEX_HANDOVER.md) · [Verified 7.2.1 checks](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833603)
+**GM University · Android · Web · Python · Explainable intelligence**
 
-## Current functionality
+[![Android preview](https://img.shields.io/badge/Android-7.3.0%20Preview-6554C0)](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v7.3.0-preview)
+[![Build checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml/badge.svg)](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2B8A83)](#website-interface)
+[![Scope](https://img.shields.io/badge/Scope-Educational%20prototype-886C25)](PRIVACY.md)
 
-| Module | Implementation |
-|---|---|
-| Virtual ICU | 1–100 fictional beds, HR, SpO₂, BP, temperature, respiratory rate, infusion reservoir simulation |
-| Explainable intelligence | VG-TREND-1 observation/trend heuristic, risk ranking, scenario controls, what-if sandbox |
-| Patient profiles | Editable fictional names, adult ages, recorded conditions, history and restrictions |
-| Care planner | Meal, medication-order and routine checks, custom demo times, edit/cancel/complete, retained history |
-| Reminders | Due/overdue messages and optional in-app audible tones; separate vital alerts |
-| Vita | Contextual text/voice replies, patient follow-up context; optional local Ollama integration on server |
-| Connected ward | Shared server-driven synthetic workspace, WebSocket or HTTP polling |
-| Staff portal | Administrator, clinician and viewer accounts; server-side authorization and audit log |
-| Storage | Local IndexedDB, separate SQLite numeric archive, optional SQLite/PostgreSQL live checkpoints |
-| Research | Reproducible synthetic-data ML benchmark; optional approved local PhysioNet input |
+[**Download Android APK**](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/VitalGuard-Pro-7.3.0-Preview.apk) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
 
-The heuristic risk index is not NEWS2, a disease probability or a trained clinical predictor. The research estimators are separate from the live alert engine.
+</div>
 
-## Choose an interface
+> **Educational simulation only.** VitalGuard Pro is not a clinically validated medical device. Do not enter real patient information or actual hospital credentials, or use it for diagnosis, treatment, medication decisions or clinical alarms.
+>
+> **Project provenance:** This repository continues the pre-existing [VitalGuard-Pro project](https://github.com/Shahid-Tan/VitalGuard-Pro). [SOURCE_HISTORY.md](SOURCE_HISTORY.md) records all 161 original commits with their original dates and links. Repository import and release dates are not the original development timeline.
 
-- **/** — independent local simulator; sample login or direct sample entry. This is also the HTML bundled in Android. In Patients, open a bed and select **Care timetable & profile**, or open Care planner directly.
-- **/live** — connected synthetic ICU. Generate a private workspace key; join using that same key on another device to share state. Anyone with the key can control the workspace.
-- **/hospital** — authenticated training portal. Owner configures initial administrator; admin creates training staff accounts. Clinicians can manage fictional profiles/care records and acknowledge virtual alerts; viewers are read-only. Admin controls simulation and accounts.
-- **/api/version** — release marker; expected version 7.2.1.
-- **/api/health** — archive-service health check.
+## Project overview
 
-The offline and connected workspaces are independent. The Android menu opens the hosted website separately. Archive sync is explicit and transfers numeric synthetic history, not live ward control or staff records.
+VitalGuard Pro brings a fictional ICU command center, patient care planning, contextual voice assistance and live test-signal monitoring into one educational project. The offline Android simulator works independently of the hosted connected interfaces; shared server workspaces support cross-device demonstrations. The external telemetry lab accepts numeric observations from an independent test sender, without silently replacing missing readings with generated values.
 
-## Care planner and Vita
-
-New/reset beds contain six fictional activities: breakfast, morning medication-order check, follow-up observation, lunch, dinner and evening tablet-order check. Existing custom schedules are preserved. Each bed supports up to 24 one-time activities per run, within seven demo days. The demo clock starts at Day 1 07:45; one simulation tick represents one fictional minute. Uncompleted checks become overdue after five demo minutes. Completed/cancelled entries are retained; schedules do not recur automatically. No real prescriptions, recommended doses, feeding instructions or reliable background alarms are supplied.
-
-Enable reminder sound explicitly while the app is open. Ask Vita about a fictional patient's profile, readings or timetable. Follow-up questions refer to the last discussed patient. The connected browser voice loop listens, responds and resumes listening, with stop/clear controls; the bundled app uses its existing native/browser speech interface. Speech support depends on permission, provider and hardware. No physical microphone/speaker tests are claimed.
-
-Optional local Ollama: set VG_VITA_MODEL for intent routing; set VG_VITA_GENERAL_MODEL for explicitly prefixed `general:` nonclinical questions. Run Ollama at 127.0.0.1:11434. No patient records or control tools are supplied to the model; general replies are not guaranteed accurate. Neither model is enabled by default. See PRIVACY.md.
-
-## Local setup
-## Project Objectives
+### Project objectives
 
 - Centralize synthetic ICU patient monitoring.
 - Improve visibility of patient vital signs.
@@ -50,19 +31,144 @@ Optional local Ollama: set VG_VITA_MODEL for intent routing; set VG_VITA_GENERAL
 - Provide contextual voice assistance.
 - Support real-time external test telemetry.
 
-Python 3.11+; use a single worker.
+## Website interface
 
-```sh
+<!-- SCREENSHOT_GALLERY_START -->
+The following interfaces are implemented in the 7.3.0 source. Use the local paths after starting the server, or the hosted links once the deployment is updated.
+<!-- SCREENSHOT_GALLERY_END -->
+
+| Interface | Functionality | Hosted link |
+| --- | --- | --- |
+| **ICU Command Center** | Bed overview, synthetic vitals, trends, alerts, intelligence lab | [Home /](https://vitalguard.wasmer.app/) |
+| **Patient profiles & care planner** | Fictional names, ages, histories, meals, tablet-order checks, routine schedules | [Open app /](https://vitalguard.wasmer.app/) |
+| **Connected ICU** | Shared synthetic state over WebSocket or one-second HTTP polling | [/live](https://vitalguard.wasmer.app/live) |
+| **Hospital training portal** | Role-based staff access, audit trail, care activities | [/hospital](https://vitalguard.wasmer.app/hospital) |
+| **External signal lab** | Numeric test readings, sample timestamps, sequence, history and stale indicators | [/telemetry](https://vitalguard.wasmer.app/telemetry) |
+| **Vita assistant** | Contextual text and voice replies about fictional patients and care tasks | In the app and connected interfaces |
+
+**Deployment check:** [View server version](https://vitalguard.wasmer.app/api/version). The expected version is 7.3.0. Hosted deployment remains separate from GitHub builds; the link may still serve an older version until the new ZIP is successfully deployed.
+
+## Feature matrix
+
+| Capability | Implementation |
+| --- | --- |
+| Virtual ICU | 1–100 fictional beds; HR, SpO₂, BP, temperature, respiratory rate, virtual infusion reservoir |
+| Explainable intelligence | VG-TREND-1 educational observation/trend heuristic, risk ranking, scenarios and what-if analysis |
+| Patient management | Fictional profile, adult age, recorded history, restrictions and notes |
+| Care planner | Six default activities, up to 24 custom one-time tasks per bed, due/overdue states, edit/cancel/complete |
+| Vita assistant | Contextual patient questions and follow-ups, speech recognition and synthesis; optional local Ollama |
+| Connected monitoring | Shared synthetic state, WebSocket stream with HTTP polling fallback |
+| External telemetry | Independent numeric sender; up to 16 channels, 60 samples/channel, one-second dashboard polling; stale after five seconds |
+| Training staff portal | Administrator, clinician and viewer roles, server-side authorization and audit records |
+| Storage | IndexedDB offline; SQLite numeric archive; optional SQLite/PostgreSQL live checkpoints |
+| Research | Reproducible synthetic ML benchmark, optional approved local PhysioNet input |
+
+The observation heuristic is not NEWS2, a clinical prediction model or a disease probability. Research estimators are separate from the live alert engine. External sender identity and actual sensor calibration are not verified.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    A["Android WebView / browser"] --> B["Offline ICU simulator"]
+    B --> C["IndexedDB"]
+    D["Connected browser"] --> E["FastAPI"]
+    F["Training staff portal"] --> E
+    E --> G["Shared synthetic ward"]
+    G --> H["Optional SQLite / PostgreSQL checkpoints"]
+    E --> I["Separate numeric archive"]
+    J["Independent bench sender"] --> K["External telemetry receiver"]
+    K --> L["Bounded volatile test history"]
+    L --> M["Read-only telemetry dashboard"]
+    G --> N["Care planner + Vita"]
+    O["Synthetic research benchmark"]
+```
+
+The telemetry path is deliberately isolated from virtual patient beds and the clinical-style simulation heuristic. No real hospital devices or patient records are connected. No automatic control of physical medical equipment is implemented.
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Interface | HTML5, CSS, JavaScript, responsive dashboards, Canvas, Web Speech APIs |
+| Android | Java 17, Android WebView, Gradle 8.11.1, Android SDK 36 |
+| Backend | Python, FastAPI, Uvicorn, WebSocket / HTTP |
+| Storage | IndexedDB, SQLite, optional PostgreSQL |
+| Research | NumPy, pandas, scikit-learn synthetic benchmark |
+| Delivery | GitHub Actions, Docker Compose, Python deployment ZIP |
+
+## Get started
+
+### Android
+
+1. [Download the published 7.3.0 preview APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/VitalGuard-Pro-7.3.0-Preview.apk).
+2. Verify [SHA256SUMS.txt](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/SHA256SUMS.txt).
+3. Install using Android's normal installer. Keep Play Protect enabled.
+4. Open the sample workspace. The menu includes a browser shortcut to external test telemetry.
+
+Android 8.0+ (API 26), target SDK 36, versionCode 9, package `com.vitalguard.pro.v730preview`. Debug-signed preview with a separate package ID. Physical phone installation, actual microphone/speaker interaction and production signing are not verified.
+
+### Local website
+
+Python 3.11+; use one server worker.
+
+```bash
+git clone https://github.com/Shahid-Tan/VitalGuard_Pro.git
+cd VitalGuard_Pro
 python -m pip install -r server/requirements.txt
 python -m uvicorn server.app:app --host 127.0.0.1 --port 8080 --workers 1
-The repository contains a pre-existing project foundation and subsequent incremental improvements. Git commits record actual development history; release identifiers refer to tested source, not a claim that the entire project was created during a particular event. See [engineering handover](docs/CODEX_HANDOVER.md) for historical decisions.
+```
 
-GM University team: Syed Shahid Afridi, Syed GD Maahir, Adnan Raza M.
+Open http://127.0.0.1:8080 for the simulator, /live for connected training, /hospital for the staff portal, and /telemetry for the external signal lab.
 
-## 7.3.0 development preview — external live telemetry
+### Deployment
 
-A separate /telemetry page accepts numeric bench signals from an external sender and displays incoming values, receipt/sender timestamps, sequence numbers and recent history. Read and write keys are separate. Test sessions are bounded, in-memory and expire after 30 minutes of inactivity. Missing values are blank, and readings become stale after five seconds without fresh data; no synthetic fallback or clinical alerts are applied. The sender is unverified and is not a medical-device integration. Use test/bench signals only, not actual patient information.
+Use the verified [website build artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564/artifacts/15714129920). Extract the outer Actions artifact and upload the inner website ZIP. In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 7.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
 
-For a demonstration, create a workspace on /telemetry and run `python tools/send_bench_telemetry.py --url http://127.0.0.1:8080` locally (HTTPS origin required for a remote host). Enter the private write key when prompted. The sender generates clearly identified synthetic signals. To view the same feed on another browser, enter the read key. An external test device can POST numeric JSON with channel (1–16), sequence (strictly increasing), measured_at_ms (Unix epoch milliseconds), and at least one of hr, spo, sys, dia, temp, rr to /api/v1/telemetry/sample using its write bearer key. No identity fields or real patient records. The receiver retains up to 60 samples per channel and rate-limits ingestion. DELETE /api/v1/telemetry/session with the write key removes the session.
+## Live test-signal demonstration
 
-Android 7.3.0-preview (versionCode 9, com.vitalguard.pro.v730preview) includes a browser shortcut to the external telemetry page; the bundled simulator remains offline. Hosted access requires deployment of this new server version. The previously published 7.2.1 APK is still an earlier release. No physical sensors, live hospital feeds or clinical validation have been verified.
+1. Open /telemetry and create a private workspace.
+2. On a separate terminal run:
+
+```bash
+python tools/send_bench_telemetry.py --url http://127.0.0.1:8080
+```
+
+3. Enter the write key privately when prompted. The supplied sender emits clearly synthetic test measurements, not readings from a medical device.
+4. Use the read key on another browser to monitor the same incoming channels. Missing measurements appear blank; stale data is marked rather than fabricated.
+
+Remote sender URLs must use HTTPS. The API accepts bounded numeric fields, with channel 1–16, strictly increasing sequence, Unix epoch milliseconds and at least one of hr, spo, sys, dia, temp, rr. Send to POST /api/v1/telemetry/sample with a private write bearer key. GET /api/v1/telemetry/state requires a separate read key. No patient identity fields are accepted. Sessions expire after 30 minutes of inactivity or can be deleted by the writer. Data is volatile; restart loses it.
+
+## Care planner & Vita
+
+New or reset beds include breakfast, morning medication-order check, follow-up observation, lunch, dinner and evening tablet-order check. The demo clock begins at Day 1 07:45; one simulation tick represents one fictional minute. Uncompleted tasks become overdue after five demo minutes. Activities are one-time, not recurring; completed and cancelled entries remain visible. Enable reminder sound explicitly while the app is open. No real prescriptions, dosing, feeding instructions or reliable background clinical alarms are provided.
+
+Ask Vita about a fictional patient's readings, profile or next scheduled activity. Follow-up questions use the last discussed patient. Browser and native speech depend on permissions, hardware and provider. Optional local Ollama uses VG_VITA_MODEL for intent routing and VG_VITA_GENERAL_MODEL for explicitly prefixed general nonclinical chat (not enabled by default). No patient records or control tools are sent to the general model.
+
+## Repository map
+
+```text
+app/                  Android project and bundled simulator
+server/               FastAPI, shared ICU, hospital, telemetry, tests
+tools/                Independent synthetic telemetry sender
+research/             Synthetic-data ML benchmark
+docs/                 User guide and engineering handover
+.github/workflows/    CI, Android build and release workflows
+SOURCE_HISTORY.md     Original project commit record
+DOWNLOAD.md           APK and website packages
+PRIVACY.md            Data handling and intended-use boundaries
+```
+
+## Verification & release status
+
+- [7.3.0 Android release build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47106068287): compilation, signature, package metadata and checksum verified; release published.
+- [Aurora regression checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564): 22 backend tests passed, including telemetry validation and stale readings; Android, research and browser jobs passed.
+- [Cross-platform checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351272): passed.
+- Physical phone, actual sensor connection and public 7.3.0 deployment remain unverified.
+
+## Team & project history
+
+GM University team: Syed Shahid Afridi, Syed GD Maahir and Adnan Raza M.
+
+[Original development history](SOURCE_HISTORY.md) · [Original source repository](https://github.com/Shahid-Tan/VitalGuard-Pro) · [Privacy & intended use](PRIVACY.md) · [Engineering handover](docs/CODEX_HANDOVER.md)
+
+The repository contains a pre-existing project foundation and subsequent incremental improvements. Git commits record actual development history; release identifiers refer to tested source, not a claim that the entire project was created during a particular event.
