@@ -77,14 +77,14 @@ jobs:
       - run: gradle :app:assemblePreview --no-daemon
       - run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/preview/app-preview.apk
-          cp app/build/outputs/apk/preview/app-preview.apk VitalGuard-Pro-7-Preview.apk
-          sha256sum VitalGuard-Pro-7-Preview.apk > VitalGuard-Pro-7-Preview.sha256
+          cp app/build/outputs/apk/preview/app-preview.apk VitalGuard-Pro-8.1.0-Preview.apk
+          sha256sum VitalGuard-Pro-8.1.0-Preview.apk > VitalGuard-Pro-8.1.0-Preview.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: VitalGuard-Pro-7-Android-Preview
+          name: VitalGuard-Pro-8.1.0-Android-Preview
           path: |
-            VitalGuard-Pro-7-Preview.apk
-            VitalGuard-Pro-7-Preview.sha256
+            VitalGuard-Pro-8.1.0-Preview.apk
+            VitalGuard-Pro-8.1.0-Preview.sha256
   browser-preview:
     runs-on: ubuntu-24.04
     steps:
@@ -96,14 +96,15 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python server/tests/browser_connected.py
       - run: python server/tests/browser_hospital.py
+      - run: python server/tests/browser_bench_gateway.py
   deploy-package:
     runs-on: ubuntu-24.04
     needs: [trend-engine, live-backend, browser-preview, research-benchmark, android-preview]
     steps:
       - uses: actions/checkout@v4
       - run: |
-          zip -r VitalGuard-7-Hospital-Web.zip main.py requirements.txt server tools app/src/main/assets Dockerfile compose.yaml README.md -x '*/__pycache__/*' '*/data/*'
+          zip -r VitalGuard-8.1.0-Hospital-Web.zip main.py requirements.txt server tools app/src/main/assets Dockerfile compose.yaml README.md -x '*/__pycache__/*' '*/data/*'
       - uses: actions/upload-artifact@v4
         with:
-          name: VitalGuard-7-Hospital-Web
-          path: VitalGuard-7-Hospital-Web.zip
+          name: VitalGuard-8.1.0-Hospital-Web
+          path: VitalGuard-8.1.0-Hospital-Web.zip
