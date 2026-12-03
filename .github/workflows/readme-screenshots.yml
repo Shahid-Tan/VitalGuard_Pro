@@ -1,11 +1,8 @@
 name: Capture README interface screenshots
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/readme-screenshots.yml', 'tools/capture_readme.py']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: readme-interface-gallery
   cancel-in-progress: false
@@ -26,12 +23,3 @@ jobs:
           name: VitalGuard-7.3.0-Interface-Screenshots
           path: docs/screenshots/*.png
           if-no-files-found: error
-      - name: Publish documentation screenshots (no force push)
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/screenshots/command-center.png docs/screenshots/care-planner.png docs/screenshots/connected-icu.png docs/screenshots/external-telemetry.png
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "docs: add verified local interface screenshots [skip ci]"
-          git push origin HEAD:main
