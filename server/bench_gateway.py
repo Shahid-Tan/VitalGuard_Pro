@@ -49,7 +49,7 @@ def get_device(device_id):
     return devices[device_id]
 
 def state(d):
-    age = None if d["received"] is None else time.monotonic()-d["received"]
+    age = None if d["received"] is None else max(time.monotonic()-d["received"], (int(time.time()*1000)-d["measured"])/1000)
     return {"device_id":d["device_id"], "adapter":d["adapter"],
             "status":"disconnected" if not d["enabled"] else
             ("waiting" if age is None else ("stale" if age > 5 else "receiving")),
@@ -131,6 +131,17 @@ def read_numeric(device_id: str, authorization: str | None = Header(None)):
         if d["adapter"]!="synthetic_numeric":
             raise HTTPException(409,"Not a numeric adapter")
         return {"device":state(d),"sample":d["numeric"] if state(d)["status"]=="receiving" else None}
+
+@router.get("/devices/{device_id}/latest")
+def latest(device_id: str, authorization: str | None = Header(None)):
+    """Return one current ECG frame, never historical data as live."""
+    authorize(authorization)
+    with lock:
+        d=get_device(device_id)
+        if d["adapter"]!="synthetic_ecg":
+            raise HTTPException(409,"Not an ECG adapter")
+        status=state(d)
+        return {"device":status,"frame":d["frames"][-1] if status["status"]=="receiving" and d["frames"] else None}
 
 @router.get("/devices/{device_id}/recording")
 def recording(device_id: str, after: int = Query(-1, ge=-1), authorization: str | None = Header(None)):

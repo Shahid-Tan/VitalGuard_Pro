@@ -18,6 +18,7 @@ def main():
     p.add_argument("--device",default="bench-1")
     p.add_argument("--adapter",choices=["synthetic_ecg","synthetic_numeric"],default="synthetic_ecg")
     p.add_argument("--count",type=int,default=60)
+    p.add_argument("--existing",action="store_true",help="Reuse an already registered, connected device; do not register or reset it")
     a=p.parse_args()
     u=urlsplit(a.url)
     if u.username or u.password or u.query or u.fragment or u.path not in ("","/") or not u.hostname or (u.scheme!="https" and not (u.scheme=="http" and u.hostname in ("localhost","127.0.0.1","::1"))):
@@ -32,10 +33,11 @@ def main():
     def post(path,body):
         req=urllib.request.Request(a.url.rstrip("/")+"/api/v1/bench-gateway"+path,json.dumps(body).encode(),{"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
         with opener.open(req,timeout=5) as response:return json.load(response)
-    post("/devices",dict(device_id=a.device,adapter=a.adapter))
+    if not a.existing:
+        post("/devices",dict(device_id=a.device,adapter=a.adapter))
     for i in range(a.count):
         now=int(time.time()*1000)
-        body=dict(sequence=i,measured_at_ms=now)
+        body=dict(sequence=now,measured_at_ms=now)
         if a.adapter=="synthetic_ecg":
             body.update(sample_rate_hz=250,samples_mv=[ecg_sample(i+j/250) for j in range(250)])
             suffix="/ecg"

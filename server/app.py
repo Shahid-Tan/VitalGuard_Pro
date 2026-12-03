@@ -33,6 +33,13 @@ app.include_router(hospital_router)
 app.include_router(telemetry_router)
 app.include_router(bench_gateway_router)
 
+@app.middleware('http')
+async def bench_no_cache(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith('/api/v1/bench-gateway/'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
 @app.get('/bench-gateway')
 def bench_gateway_page():
     return FileResponse(ROOT / 'server' / 'bench_gateway.html', headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'})
