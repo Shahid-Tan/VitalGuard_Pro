@@ -34,7 +34,13 @@ VitalGuard Pro brings a fictional ICU command center, patient care planning, con
 ## Website interface
 
 <!-- SCREENSHOT_GALLERY_START -->
-The following interfaces are implemented in the 7.3.0 source. Use the local paths after starting the server, or the hosted links once the deployment is updated.
+Actual local 7.3.0 browser captures using fictional patients and synthetic test signals. These do not establish a live hospital connection or public deployment.
+
+| ICU Command Center | Patient care planner |
+| --- | --- |
+| ![ICU command center](docs/screenshots/command-center.png) | ![Patient care planner](docs/screenshots/care-planner.png) |
+| **Connected ICU workspace** | **External test telemetry** |
+| ![Connected ICU](docs/screenshots/connected-icu.png) | ![External test telemetry](docs/screenshots/external-telemetry.png) |
 <!-- SCREENSHOT_GALLERY_END -->
 
 | Interface | Functionality | Hosted link |
