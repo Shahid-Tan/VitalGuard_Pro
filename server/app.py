@@ -39,7 +39,7 @@ def bench_gateway_page():
 
 @app.get("/api/version")
 def version():
-    return JSONResponse({"version":"7.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry"]},headers={"Cache-Control":"no-store"})
+    return JSONResponse({"version":"8.1.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform"]},headers={"Cache-Control":"no-store"})
 
 @app.get("/telemetry")
 def telemetry_page():
