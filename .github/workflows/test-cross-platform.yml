@@ -1,0 +1,60 @@
+name: Verify cross-platform app and database
+on:
+  push:
+    branches: [cross-platform-database, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install -r requirements.txt httpx==0.28.1
+      - name: Test archive persistence, isolation and web routes
+        run: python -m unittest discover -s server/tests -v
+      - name: Verify Wasmer-style direct entrypoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          for entry in main.py server/app.py; do
+            DB_DIR="$(mktemp -d)"
+            PORT=8766 VITALGUARD_DB="$DB_DIR/vitalguard.sqlite3" python "$entry" > /tmp/vg-start.log 2>&1 &
+            pid=$!
+            trap 'kill "$pid" 2>/dev/null || true' EXIT
+            ok=0
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8766/api/health | grep -q '"storage":"sqlite"'; then ok=1; break; fi
+              sleep 1
+            done
+            if [ "$ok" != 1 ]; then cat /tmp/vg-start.log; exit 1; fi
+            curl -fsS http://127.0.0.1:8766/ -o /tmp/vg-home.html
+            grep -q 'VitalGuard Pro' /tmp/vg-home.html
+            kill "$pid"
+            wait "$pid" || true
+            trap - EXIT
+          done
+      - name: Check browser JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',Path('app/src/main/assets/index.html').read_text(),re.S)
+          assert len(scripts)>=3
+          for i,script in enumerate(scripts):
+              Path('/tmp/vg-script-'+str(i)+'.js').write_text(script)
+          PY
+          for file in /tmp/vg-script-*.js; do node --check "$file"; done
+          node --check server/sw.js
+      - name: Install browser test engines
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Exercise mobile Chromium and WebKit
+        run: python server/tests/browser_smoke.py

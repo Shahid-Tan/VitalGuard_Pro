@@ -1,0 +1,34 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Private runtime data and local configuration
+server/data/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
+!.env.example
+
+# Local research outputs (approved data and models must stay out of Git)
+research/data/
+research-results.json
+synthetic-models/
+*.joblib
+
+# Local distribution outputs
+*.apk
+*.aab

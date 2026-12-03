@@ -1,0 +1,109 @@
+name: Aurora Intelligence checks
+on:
+  push:
+    branches: [v7-aurora-intelligence, main]
+  pull_request:
+    branches: [main]
+jobs:
+  trend-engine:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node server/tests/trend_engine.test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VitalGuard-Aurora-Intelligence-Preview
+          path: app/src/main/assets/index.html
+  live-backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: vitalguard
+          POSTGRES_USER: vitalguard
+          POSTGRES_PASSWORD: ci-test-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U vitalguard -d vitalguard"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      VG_TEST_POSTGRES: postgresql://vitalguard:ci-test-only@localhost:5432/vitalguard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r server/requirements.txt -r server/requirements-postgres.txt httpx==0.28.1
+      - run: python -m unittest discover -s server/tests -v
+      - run: node -e "const fs=require('fs'),vm=require('vm'); for(const m of fs.readFileSync('server/live.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(m[1]);"
+  research-benchmark:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r research/requirements.txt
+      - run: python research/benchmark.py --out research-results.json --models-dir synthetic-models
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Synthetic-ML-Benchmark
+          path: |
+            research-results.json
+            synthetic-models/
+  android-preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          test -d "$ANDROID_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: gradle :app:assemblePreview --no-daemon
+      - run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/preview/app-preview.apk
+          cp app/build/outputs/apk/preview/app-preview.apk VitalGuard-Pro-7-Preview.apk
+          sha256sum VitalGuard-Pro-7-Preview.apk > VitalGuard-Pro-7-Preview.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VitalGuard-Pro-7-Android-Preview
+          path: |
+            VitalGuard-Pro-7-Preview.apk
+            VitalGuard-Pro-7-Preview.sha256
+  browser-preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r server/requirements.txt playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python server/tests/browser_connected.py
+      - run: python server/tests/browser_hospital.py
+  deploy-package:
+    runs-on: ubuntu-24.04
+    needs: [trend-engine, live-backend, browser-preview, research-benchmark, android-preview]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          zip -r VitalGuard-7-Hospital-Web.zip main.py requirements.txt server app/src/main/assets Dockerfile compose.yaml README.md -x '*/__pycache__/*' '*/data/*'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VitalGuard-7-Hospital-Web
+          path: VitalGuard-7-Hospital-Web.zip
