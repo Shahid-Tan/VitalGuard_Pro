@@ -42,6 +42,13 @@ Enable reminder sound explicitly while the app is open. Ask Vita about a fiction
 Optional local Ollama: set VG_VITA_MODEL for intent routing; set VG_VITA_GENERAL_MODEL for explicitly prefixed `general:` nonclinical questions. Run Ollama at 127.0.0.1:11434. No patient records or control tools are supplied to the model; general replies are not guaranteed accurate. Neither model is enabled by default. See PRIVACY.md.
 
 ## Local setup
+## Project Objectives
+
+- Centralize synthetic ICU patient monitoring.
+- Improve visibility of patient vital signs.
+- Simplify meal and medication-check reminders.
+- Provide contextual voice assistance.
+- Support real-time external test telemetry.
 
 Python 3.11+; use a single worker.
 
