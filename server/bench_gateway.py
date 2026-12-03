@@ -128,7 +128,9 @@ def read_numeric(device_id: str, authorization: str | None = Header(None)):
     authorize(authorization)
     with lock:
         d=get_device(device_id)
-        return {"device":state(d),"sample":d["numeric"]}
+        if d["adapter"]!="synthetic_numeric":
+            raise HTTPException(409,"Not a numeric adapter")
+        return {"device":state(d),"sample":d["numeric"] if state(d)["status"]=="receiving" else None}
 
 @router.get("/devices/{device_id}/recording")
 def recording(device_id: str, after: int = Query(-1, ge=-1), authorization: str | None = Header(None)):
@@ -144,15 +146,20 @@ async def stream(device_id: str, after: int = Query(-1, ge=-1), authorization: s
     import json
     authorize(authorization)
     with lock:
-        if get_device(device_id)["adapter"]!="synthetic_ecg":
+        original=get_device(device_id)
+        if original["adapter"]!="synthetic_ecg":
             raise HTTPException(409,"Not an ECG adapter")
     async def events():
         cursor=after
         # Short-lived stream; clients reconnect with last sequence.
         for _ in range(30):
+            try:
+                authorize(authorization)
+            except HTTPException:
+                return
             with lock:
                 d=devices.get(device_id)
-                if d is None or not d["enabled"]:
+                if d is not original or not d["enabled"]:
                     return
                 frames=[f for f in d["frames"] if f["sequence"]>cursor]
                 status=state(d)
