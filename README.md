@@ -1,17 +1,17 @@
 <div align="center">
 
-# VitalGuard Pro · 7.3.0
+# VitalGuard Pro · 8.1.0
 
 ### Intelligent ICU Simulation & Live Bench Telemetry
 
 **GM University · Android · Web · Python · Explainable intelligence**
 
-[![Android preview](https://img.shields.io/badge/Android-7.3.0%20Preview-6554C0)](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v7.3.0-preview)
+[![Android preview](https://img.shields.io/badge/Android-8.1.0%20Preview-6554C0)](DOWNLOAD.md)
 [![Build checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml/badge.svg)](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml)
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2B8A83)](#website-interface)
 [![Scope](https://img.shields.io/badge/Scope-Educational%20prototype-886C25)](PRIVACY.md)
 
-[**Download Android APK**](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/VitalGuard-Pro-7.3.0-Preview.apk) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
+[**Download Android APK**](DOWNLOAD.md) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
 
 </div>
 
@@ -52,7 +52,7 @@ Actual local 7.3.0 browser captures using fictional patients and synthetic test 
 | **External signal lab** | Numeric test readings, sample timestamps, sequence, history and stale indicators | [/telemetry](https://vitalguard.wasmer.app/telemetry) |
 | **Vita assistant** | Contextual text and voice replies about fictional patients and care tasks | In the app and connected interfaces |
 
-**Deployment check:** [View server version](https://vitalguard.wasmer.app/api/version). The expected version is 7.3.0. Hosted deployment remains separate from GitHub builds; the link may still serve an older version until the new ZIP is successfully deployed.
+**Deployment check:** [View server version](https://vitalguard.wasmer.app/api/version). The expected version is 8.1.0. Hosted deployment remains separate from GitHub builds; the link may still serve an older version until the new ZIP is successfully deployed.
 
 ## Feature matrix
 
@@ -106,12 +106,12 @@ The telemetry path is deliberately isolated from virtual patient beds and the cl
 
 ### Android
 
-1. [Download the published 7.3.0 preview APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/VitalGuard-Pro-7.3.0-Preview.apk).
-2. Verify [SHA256SUMS.txt](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v7.3.0-preview/SHA256SUMS.txt).
+1. [Download the current preview APK](DOWNLOAD.md).
+2. Verify the matching checksum in [Downloads](DOWNLOAD.md).
 3. Install using Android's normal installer. Keep Play Protect enabled.
 4. Open the sample workspace. The menu includes a browser shortcut to external test telemetry.
 
-Android 8.0+ (API 26), target SDK 36, versionCode 9, package `com.vitalguard.pro.v730preview`. Debug-signed preview with a separate package ID. Physical phone installation, actual microphone/speaker interaction and production signing are not verified.
+Android 8.0+ (API 26), target SDK 36, versionCode 10, package `com.vitalguard.pro.v810preview`. Debug-signed preview with a separate package ID. Physical phone installation, actual microphone/speaker interaction and production signing are not verified.
 
 ### Local website
 
@@ -128,7 +128,7 @@ Open http://127.0.0.1:8080 for the simulator, /live for connected training, /hos
 
 ### Deployment
 
-Use the verified [website build artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564/artifacts/15714129920). Extract the outer Actions artifact and upload the inner website ZIP. In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 7.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
+Use the direct website ZIP from [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.1.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
 
 ## Live test-signal demonstration
 
@@ -169,7 +169,7 @@ PRIVACY.md            Data handling and intended-use boundaries
 - [7.3.0 Android release build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47106068287): compilation, signature, package metadata and checksum verified; release published.
 - [Aurora regression checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564): 22 backend tests passed, including telemetry validation and stale readings; Android, research and browser jobs passed.
 - [Cross-platform checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351272): passed.
-- Physical phone, actual sensor connection and public 7.3.0 deployment remain unverified.
+- Physical phone, actual sensor connection and public 8.1.0 deployment remain unverified.
 
 ## Team & project history
 
@@ -178,3 +178,7 @@ GM University team: Syed Shahid Afridi, Syed GD Maahir and Adnan Raza M.
 [Original development history](SOURCE_HISTORY.md) · [Original source repository](https://github.com/Shahid-Tan/VitalGuard-Pro) · [Privacy & intended use](PRIVACY.md) · [Engineering handover](docs/CODEX_HANDOVER.md)
 
 The repository contains a pre-existing project foundation and subsequent incremental improvements. Git commits record actual development history; release identifiers refer to tested source, not a claim that the entire project was created during a particular event.
+
+## 8.1.0 bench gateway
+
+The merged source adds an isolated synthetic device registry, numeric/ECG ingestion, temporary 60-frame ECG recording and browser playback at /bench-gateway. See [gateway guide](docs/BENCH_GATEWAY_V8.md). Gateway is disabled by default. Android opens this hosted browser route; it is not a native clinical ECG engine. The corrected release pipeline verifies the extracted ZIP before publication. Older 7.3.0 screenshots and release links remain historical.

@@ -102,9 +102,13 @@ jobs:
     needs: [trend-engine, live-backend, browser-preview, research-benchmark, android-preview]
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          zip -r VitalGuard-8.1.0-Hospital-Web.zip main.py requirements.txt server tools app/src/main/assets Dockerfile compose.yaml README.md -x '*/__pycache__/*' '*/data/*'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tools/package_website.py VitalGuard-8.1.0-Hospital-Web.zip
       - uses: actions/upload-artifact@v4
         with:
           name: VitalGuard-8.1.0-Hospital-Web
           path: VitalGuard-8.1.0-Hospital-Web.zip
+          if-no-files-found: error

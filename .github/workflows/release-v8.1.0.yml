@@ -1,0 +1,83 @@
+name: Publish VitalGuard Pro 8.1.0 preview
+on:
+  workflow_run:
+    workflows: ["Aurora Intelligence checks"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: vitalguard-8-1-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt httpx==0.28.1
+      - run: python -m unittest discover -s server/tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: VitalGuard-Pro-8.1.0-Android-Preview
+          path: release
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: VitalGuard-8.1.0-Hospital-Web
+          path: release
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - run: python tools/package_website.py --verify-only release/VitalGuard-8.1.0-Hospital-Web.zip
+      - name: Verify APK and release checksums
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          if [ ! -x "$sdk/apksigner" ]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"; fi
+          cd release
+          sha256sum -c VitalGuard-Pro-8.1.0-Preview.sha256
+          "$sdk/apksigner" verify --verbose --print-certs VitalGuard-Pro-8.1.0-Preview.apk
+          "$sdk/aapt" dump badging VitalGuard-Pro-8.1.0-Preview.apk > package-info.txt
+          grep -F "name='com.vitalguard.pro.v810preview'" package-info.txt
+          grep -F "versionCode='10'" package-info.txt
+          grep -F "versionName='8.1.0-preview'" package-info.txt
+          sha256sum VitalGuard-Pro-8.1.0-Preview.apk VitalGuard-8.1.0-Hospital-Web.zip package-info.txt > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          rm VitalGuard-Pro-8.1.0-Preview.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Verified-VitalGuard-8.1.0-Release
+          path: release/
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Verified-VitalGuard-8.1.0-Release
+          path: release
+      - name: Publish verified educational prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum -c SHA256SUMS.txt)
+          if gh release view v8.1.0-preview >/dev/null 2>&1; then
+            echo "Existing release retained; no assets overwritten."
+            exit 0
+          fi
+          gh release create v8.1.0-preview release/* --target "$SOURCE_SHA" --title "VitalGuard Pro 8.1.0 — Android and Web Preview" --prerelease --notes "Educational synthetic bench gateway and ECG lab. APK debug-signed, signature/package/checksum checked; website ZIP boot-tested after extraction with API 8.1.0. Android 8.0+, target API 36. No clinical use, physical-device testing or Wasmer deployment verified. Gateway disabled by default; volatile recordings. Keep previous releases and Play Protect enabled."
+          gh release view v8.1.0-preview --json url,assets

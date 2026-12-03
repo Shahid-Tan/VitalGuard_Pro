@@ -74,12 +74,14 @@ jobs:
           name: VitalGuard-Pro-APK
           path: output/
           if-no-files-found: error
-      - name: Package website deployment source
-        run: |
-          mkdir -p website-output
-          git archive --format=zip --output=website-output/VitalGuard-Pro-Website-6.1.zip HEAD Dockerfile README.md PRIVACY.md requirements.txt main.py server app/src/main/assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Package and boot-test website deployment source
+        run: python tools/package_website.py website-output/VitalGuard-8.1.0-Hospital-Web.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: VitalGuard-Pro-Website
-          path: website-output/VitalGuard-Pro-Website-6.1.zip
+          name: VitalGuard-8.1.0-Hospital-Web
+          path: website-output/VitalGuard-8.1.0-Hospital-Web.zip
           if-no-files-found: error
