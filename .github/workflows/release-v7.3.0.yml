@@ -1,0 +1,82 @@
+name: Publish VitalGuard Pro 7.3.0 Android preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v7.3.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vitalguard-7-3-0-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
+        run: |
+          test -d "$ANDROID_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build preview APK (retry transient dependency failures)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if gradle :app:assemblePreview --no-daemon; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 15)); fi
+          done
+          exit 1
+      - name: Verify signature, package, version and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p release
+          cp app/build/outputs/apk/preview/app-preview.apk release/VitalGuard-Pro-7.3.0-Preview.apk
+          "$sdk/apksigner" verify --verbose --print-certs release/VitalGuard-Pro-7.3.0-Preview.apk
+          "$sdk/aapt" dump badging release/VitalGuard-Pro-7.3.0-Preview.apk > release/package-info.txt
+          grep -F "name='com.vitalguard.pro.v730preview'" release/package-info.txt
+          grep -F "versionCode='9'" release/package-info.txt
+          grep -F "versionName='7.3.0-preview'" release/package-info.txt
+          (cd release && sha256sum VitalGuard-Pro-7.3.0-Preview.apk > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VitalGuard-Pro-7.3.0-Preview
+          path: release/
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: VitalGuard-Pro-7.3.0-Preview
+          path: release
+      - name: Publish verified Android prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum -c SHA256SUMS.txt)
+          if gh release view v7.3.0-preview >/dev/null 2>&1; then
+            echo "Existing release retained; no assets overwritten."
+            gh release view v7.3.0-preview --json url,assets
+            exit 0
+          fi
+          gh release create v7.3.0-preview release/* --target "$SOURCE_SHA" --title "VitalGuard Pro 7.3.0 — Android Preview" --prerelease --notes "Debug-signed educational Android preview (API 26+, target 36). APK built and signature, package version and checksum checked by CI. Physical-device installation and speech testing remain unverified. No clinical use or real patient data. Includes external bench telemetry browser shortcut; the server must be updated separately. No physical sensor feed or hospital device integration verified. This release is built from an imported continuation of Shahid-Tan/VitalGuard-Pro; original development history is documented in SOURCE_HISTORY.md. The release date is not the original development date. Distinct preview package; debug signing may differ between builds. Keep Play Protect enabled."
+          gh release view v7.3.0-preview --json url,assets
