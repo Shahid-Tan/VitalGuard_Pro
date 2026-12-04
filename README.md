@@ -59,6 +59,8 @@ Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated ficti
 | ![Hospital training portal](docs/screenshots/showcase/hospital.png) | ![External test telemetry](docs/screenshots/showcase/external-telemetry.png) |
 | **ECG bench lab** | **Judge Demo Mode** |
 | ![Synthetic ECG bench lab](docs/screenshots/showcase/bench-gateway.png) | ![Judge Demo Mode](docs/screenshots/showcase/judge-demo.png) |
+| **Signal Integrity Lab** | **Patient record tracker** |
+| ![Signal Integrity Lab](docs/screenshots/showcase/quality-lab.png) | ![Patient record tracker](docs/screenshots/showcase/patient-record-tracker.png) |
 <!-- SCREENSHOT_GALLERY_END -->
 
 | Interface | Functionality | Hosted link |
