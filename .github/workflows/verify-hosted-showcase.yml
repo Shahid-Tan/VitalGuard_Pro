@@ -1,6 +1,9 @@
 name: Verify hosted VitalGuard showcase
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-hosted-showcase.yml']
 permissions:
   contents: read
 jobs:

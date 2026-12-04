@@ -1,13 +1,13 @@
 # Download VitalGuard Pro
 
-## 8.3.0 Forest & Ivory preview — published
+## 8.3.0 Forest & Ivory Showcase preview — published
 
-- [Public release](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-forest-ivory-preview)
-- [Android APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-Pro-8.3.0-Preview.apk)
-- [Website deployment ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-8.3.0-Hospital-Web.zip)
-- [SHA-256 checksums](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/SHA256SUMS.txt)
+- [Public release](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview)
+- [Android APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk)
+- [Website deployment ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-8.3.0-Hospital-Web.zip)
+- [SHA-256 checksums](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/SHA256SUMS.txt)
 
-The later Judge Demo Mode is available in source. A separate `v8.3.0-showcase-preview` release is configured to publish after integrated tests pass. Do not assume it is published or deployed until verified. [All releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases).
+The published showcase includes Judge Demo Mode. Verified source: `51147bd10a73eb224ef73297075cf04e55cf750f`. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935). Wasmer deployment and physical Android acceptance remain separate.
 
 Android preview: versionName 8.3.0-preview, versionCode 11, package com.vitalguard.pro.v830preview, minimum Android 8.0 (API 26), target SDK 36. Debug-signed, separate package ID, not production. Keep Play Protect enabled and verify SHA-256. Physical installation and speech tests remain unverified.
 
@@ -17,9 +17,12 @@ Download the direct ZIP from the release. From Actions, extract the outer artifa
 
 Install: `pip install -r requirements.txt`. Start: `python main.py`. Python 3.12, one worker, host-provided PORT. Preserve existing storage and private environment variables. Keep gateway disabled on a public host unless protected bench access is configured.
 
-Check [API version](https://vitalguard.wasmer.app/api/version) for 8.3.0 and /api/health, /, /live, /hospital, /telemetry and /bench-gateway. A GitHub release does not deploy Wasmer. See [gateway guide](docs/BENCH_GATEWAY_V8.md).
+Check [API version](https://vitalguard.wasmer.app/api/version) for 8.3.0 and /api/health, /, /live, /hospital, /telemetry, /bench-gateway and /judge-demo. A GitHub release does not deploy Wasmer. See [gateway guide](docs/BENCH_GATEWAY_V8.md).
 
 ## Previous releases
+
+- [Forest & Ivory preview before Judge Demo](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-forest-ivory-preview)
+- [Original 8.3.0 preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-preview)
 
 - [8.1.0 preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.1.0-preview)
 

@@ -11,7 +11,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2B8A83)](#website-interface)
 [![Scope](https://img.shields.io/badge/Scope-Educational%20prototype-886C25)](PRIVACY.md)
 
-[**Download themed Android build**](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-Pro-8.3.0-Preview.apk) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
+[**Download showcase APK**](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
 
 </div>
 
@@ -41,10 +41,10 @@ The original ICU simulator, login, hospital training portal, connected ICU, exte
 
 | Theme preview artifact | Public release downloads |
 | --- | --- |
-| Android APK | [Forest & Ivory Android build](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-Pro-8.3.0-Preview.apk) |
-| Website deployment ZIP | [Forest & Ivory website build](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-8.3.0-Hospital-Web.zip) |
+| Android APK | [Showcase Android APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk) |
+| Website deployment ZIP | [Showcase website ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-8.3.0-Hospital-Web.zip) |
 
-The [Forest & Ivory preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-forest-ivory-preview) is published with APK, website ZIP and checksums. The original 8.3.0 preview is preserved. Judge Demo Mode is a later addition; the separate `v8.3.0-showcase-preview` prerelease is configured to publish only after all checks pass. Until then, the published theme release does not include Judge Demo Mode. Hosted Wasmer deployment and physical-device acceptance remain unverified. Existing screenshots below show the historical 7.3.0 interface.
+The [Showcase preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview) is published with the Forest & Ivory theme, Judge Demo Mode, APK, website ZIP and checksums. Verified source: `51147bd10a73eb224ef73297075cf04e55cf750f`. All 10 jobs across four workflows passed, including 34 PostgreSQL-enabled backend tests, desktop/mobile Judge Demo scenario and recovery, report export, APK signature verification and extracted ZIP startup across nine routes. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935). Earlier releases are preserved. Hosted Wasmer deployment and physical-device acceptance remain unverified. Existing screenshots below show the historical 7.3.0 interface.
 
 
 <!-- SCREENSHOT_GALLERY_START -->
@@ -121,8 +121,8 @@ The telemetry path is deliberately isolated from virtual patient beds and the cl
 
 ### Android
 
-1. [Download the themed preview APK artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-Pro-8.3.0-Preview.apk) and extract it. Historical releases remain in [Downloads](DOWNLOAD.md).
-2. Verify the checksum supplied with the build artifact; for historical release downloads use their matching checksums in [Downloads](DOWNLOAD.md).
+1. [Download the showcase preview APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk) directly. Historical releases remain in [Downloads](DOWNLOAD.md).
+2. Verify the [published SHA-256 checksums](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/SHA256SUMS.txt). Historical releases have their own checksums.
 3. Install using Android's normal installer. Keep Play Protect enabled.
 4. Open the sample workspace. The menu includes a browser shortcut to external test telemetry.
 
@@ -143,7 +143,7 @@ Open http://127.0.0.1:8080 for the simulator, /judge-demo for the guided present
 
 ### Deployment
 
-For the new theme, use the [verified website build artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-forest-ivory-preview/VitalGuard-8.3.0-Hospital-Web.zip). Historical website ZIPs remain in [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
+For the new theme, use the [verified showcase website ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-8.3.0-Hospital-Web.zip). Historical website ZIPs remain in [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
 
 ## Live test-signal demonstration
 
@@ -199,4 +199,4 @@ The repository contains a pre-existing project foundation and subsequent increme
 The merged source adds an isolated synthetic device registry, numeric/ECG ingestion, temporary 60-frame ECG recording and browser playback at /bench-gateway. See [gateway guide](docs/BENCH_GATEWAY_V8.md). Gateway is disabled by default. Android opens this hosted browser route; it is not a native clinical ECG engine. The corrected release pipeline verifies the extracted ZIP before publication. Older 7.3.0 screenshots and release links remain historical.
 
 ## 8.3.0 preview and showcase
-Includes the merged V8.1.1 stability, V8.2 experimental trend lab and V8.3 training ward management changes. See [stability](docs/V8.1.1_STABILITY.md), [trend lab](docs/V8.2_TREND_LAB.md), [hospital management](docs/V8.3_HOSPITAL_MANAGEMENT.md). The themed release is published. Judge Demo Mode adds an isolated fictional ward, guided scenario/recovery and a credential-free JSON brief. Showcase publication requires integrated browser and package checks. Existing releases remain available. [Public deployment verification workflow](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml) checks the configured Wasmer site without modifying it.
+Includes the merged V8.1.1 stability, V8.2 experimental trend lab and V8.3 training ward management changes. See [stability](docs/V8.1.1_STABILITY.md), [trend lab](docs/V8.2_TREND_LAB.md), [hospital management](docs/V8.3_HOSPITAL_MANAGEMENT.md). The themed and showcase releases are published. Judge Demo Mode adds an isolated fictional ward, guided scenario/recovery and a credential-free JSON brief. The showcase prerelease has passed integrated browser and package checks and is published. Existing releases remain available. [Public deployment verification workflow](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml) checks the configured Wasmer site without modifying it.
