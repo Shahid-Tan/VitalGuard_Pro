@@ -1,4 +1,5 @@
 import os, subprocess,sys,tempfile,time,urllib.request
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 with tempfile.TemporaryDirectory() as d:
     env={**os.environ,"VG_HOSPITAL_DB":d+"/hospital.sqlite3","VG_HOSPITAL_SETUP_TOKEN":"test-only-"+"x"*40,"VG_HOSPITAL_LOCAL_HTTP":"1"}
@@ -57,6 +58,13 @@ with tempfile.TemporaryDirectory() as d:
             with viewer.expect_download() as download:
                 viewer.locator("#wardReport").click()
             assert download.value.suggested_filename=="VitalGuard-training-ward-report.json"
+            with viewer.expect_download() as printable:
+                viewer.locator("#wardPrintReport").click()
+            assert printable.value.suggested_filename=="VitalGuard-training-ward-handover-report.html"
+            printable_html=Path(printable.value.path()).read_text(encoding="utf-8")
+            assert "I-PASS" in printable_html
+            assert "Observed recent changes" in printable_html
+            assert "Educational simulation only" in printable_html
             assert viewer.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"Mobile overflow"
             viewer.locator("#leave").click()
             viewer.locator("#loginForm").wait_for(state="visible")

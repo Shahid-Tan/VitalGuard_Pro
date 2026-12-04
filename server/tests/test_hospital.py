@@ -114,4 +114,23 @@ class HospitalTests(unittest.TestCase):
             timeline=admin.get(base+"/records").json()["patients"][0]["records"]
             self.assertEqual(timeline[0]["event_type"],"follow_up_completed")
             self.assertEqual(timeline[1]["event_type"],"follow_up_required")
+            with registry.lock:
+                workspace=next(iter(registry.sessions.values()))
+                for _ in range(4):
+                    workspace.step()
+            report=admin.get(base+"/ward-report").json()
+            self.assertEqual(report["report_schema"],"vitalguard.ward-report.v2")
+            self.assertEqual(report["summary"]["total_beds"],12)
+            self.assertIn("status_percentages",report["summary"])
+            self.assertIn("findings",report["analysis"])
+            first=next(b for b in report["beds"] if b["bed"]==1)
+            self.assertGreaterEqual(first["recent_trend"]["sample_count"],2)
+            self.assertIn("hr",first["recent_trend"]["metrics"])
+            self.assertEqual(first["staff_workflow"]["entry_count"],2)
+            self.assertEqual(first["staff_workflow"]["event_counts"]["follow_up_required"],1)
+            self.assertIsNone(first["staff_workflow"]["open_follow_up"])
+            self.assertEqual(first["handover"]["synthesis_by_receiver"]["status"],"not_captured")
+            self.assertIn("action_list",first["handover"])
+            self.assertNotIn("record-clinician",str(report))
+            self.assertNotIn("Fictional learner",str(report))
 

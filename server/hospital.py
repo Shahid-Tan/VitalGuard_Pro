@@ -308,4 +308,60 @@ def ward_report(request:Request,ward:str|None=None):
         w=ward_workspace(request)
         if ward is not None and ward not in {p["ward"] for p in w.beds}:
             raise HTTPException(404,"No active virtual beds in ward")
-        return out(ward_management.report(w,user["role"],ward))
+        report_data=ward_management.report(w,user["role"],ward)
+        total_entries=0
+        patients_with_entries=0
+        open_followups=0
+        overdue_followups=0
+        with db() as c:
+            for item in report_data["beds"]:
+                p=next((bed for bed in w.beds if bed["id"]==item["bed"]),None)
+                rows=[]
+                if p:
+                    rows=c.execute(
+                        "SELECT id,event_type,recorded_at,follow_up_minutes FROM patient_records "
+                        "WHERE run_id=? AND twin_id=? ORDER BY id DESC LIMIT 30",
+                        (w.run_id,p["twin_id"])
+                    ).fetchall()
+                event_counts={name:0 for name in (
+                    "round_reviewed","handover_completed","follow_up_required",
+                    "follow_up_completed","care_task_checked")}
+                for row in rows:
+                    if row["event_type"] in event_counts:
+                        event_counts[row["event_type"]]+=1
+                latest_event=dict(rows[0]) if rows else None
+                recent_events=[{"event_type":row["event_type"],"recorded_at":row["recorded_at"]}
+                               for row in rows[:10]]
+                latest_followup=next((row for row in rows if row["event_type"]=="follow_up_required"),None)
+                open_followup=None
+                if latest_followup and not any(
+                    row["event_type"]=="follow_up_completed" and row["id"]>latest_followup["id"]
+                    for row in rows
+                ):
+                    minutes=latest_followup["follow_up_minutes"]
+                    due_at=latest_followup["recorded_at"]+minutes*60 if minutes is not None else None
+                    state="overdue" if due_at is not None and due_at<time.time() else "pending"
+                    open_followup={"recorded_at":latest_followup["recorded_at"],
+                                   "due_at":due_at,"state":state}
+                    open_followups+=1
+                    overdue_followups+=int(state=="overdue")
+                if rows:
+                    patients_with_entries+=1
+                total_entries+=len(rows)
+                workflow={"entry_count":len(rows),"event_counts":event_counts,
+                          "latest_event":({"event_type":latest_event["event_type"],
+                                           "recorded_at":latest_event["recorded_at"]}
+                                          if latest_event else None),
+                          "recent_events":recent_events,"open_follow_up":open_followup}
+                item["staff_workflow"]=workflow
+                item["handover"]["action_list"]["staff_workflow"]=workflow
+        report_data["summary"]["staff_workflow"]={
+            "total_entries":total_entries,"patients_with_entries":patients_with_entries,
+            "open_follow_ups":open_followups,"overdue_follow_ups":overdue_followups}
+        report_data["analysis"]["findings"].extend([
+            {"code":"staff_follow_ups_open","count":open_followups,
+             "message":f"{open_followups} staff follow-up requests remain open in the synthetic workflow ledger."},
+            {"code":"staff_follow_ups_overdue","count":overdue_followups,
+             "message":f"{overdue_followups} staff follow-up requests have passed their demo due time."}
+        ])
+        return out(report_data)

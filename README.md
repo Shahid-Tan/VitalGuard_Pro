@@ -70,6 +70,7 @@ Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated ficti
 | **Connected ICU** | Shared synthetic state over WebSocket or one-second HTTP polling | [/live](https://vitalguard.wasmer.app/live) |
 | **Hospital training portal** | Role-based staff access, audit trail, care activities | [/hospital](https://vitalguard.wasmer.app/hospital) |
 | **Patient record & handover tracker** | Structured review and handover events, staff attribution, follow-up reminders and timestamped synthetic vital snapshots with 😊 / 😠 simulator-status cues | [Portal source](server/hospital.html) · [Design notes](docs/PATIENT_RECORD_TRACKER.md) · available on the hosted site after redeployment |
+| **Ward analysis &amp; handover report** | Status distribution, descriptive observation trends, alert/task worklists, workflow history and printable I-PASS-inspired training summary | Generated from the authenticated hospital portal · [Analysis methodology](docs/WARD_REPORT_ANALYSIS.md) |
 | **External signal lab** | Numeric test readings, sample timestamps, sequence, history and stale indicators | [/telemetry](https://vitalguard.wasmer.app/telemetry) |
 | **Judge Demo Mode** | Guided live scenario, explainable score contributors, care snapshot and downloadable synthetic handover brief | [/judge-demo](https://vitalguard.wasmer.app/judge-demo) |
 | **Signal Integrity &amp; Data Quality Lab** | Completeness, freshness, cadence, duplicates, flatlines and input-sanity scenarios with downloadable reports | [/quality-lab](https://vitalguard.wasmer.app/quality-lab) · [Research notes](docs/SIGNAL_QUALITY_LAB.md) |
@@ -89,6 +90,7 @@ Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated ficti
 | Connected monitoring | Shared synthetic state, WebSocket stream with HTTP polling fallback |
 | External telemetry | Independent numeric sender; up to 16 channels, 60 samples/channel, one-second dashboard polling; stale after five seconds |
 | Training staff portal | Administrator, clinician and viewer roles, server-side authorization and audit records |
+| Ward analysis report | Versioned JSON analysis plus printable HTML; synthetic trends, completeness notes, alert/care task summaries and I-PASS handover prompts |
 | Patient record tracking (training) | Structured round reviews, shift handovers, care-task checks and follow-up events, staff attribution and read-only timestamped synthetic vital snapshots; no free-text patient notes or real identifiers |
 | Storage | IndexedDB offline; SQLite numeric archive; optional SQLite/PostgreSQL live checkpoints |
 | Research | Reproducible synthetic ML benchmark, optional approved local PhysioNet input |
