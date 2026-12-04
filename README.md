@@ -48,7 +48,17 @@ The [Showcase preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag
 
 
 <!-- SCREENSHOT_GALLERY_START -->
-Current 8.3.0 gallery capture is in progress; historical screenshots remain in `docs/screenshots/`. [Screenshot capture workflow](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/readme-screenshots.yml).
+Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated fictional workspaces and synthetic signals. These are source-build screenshots, not evidence of hosted deployment.
+
+| Login | ICU command center |
+| --- | --- |
+| ![Forest & Ivory login](docs/screenshots/showcase/login.png) | ![ICU command center](docs/screenshots/showcase/command-center.png) |
+| **Patient care planner** | **Connected ICU** |
+| ![Patient care planner](docs/screenshots/showcase/care-planner.png) | ![Connected ICU](docs/screenshots/showcase/connected-icu.png) |
+| **Hospital training portal** | **External test telemetry** |
+| ![Hospital training portal](docs/screenshots/showcase/hospital.png) | ![External test telemetry](docs/screenshots/showcase/external-telemetry.png) |
+| **ECG bench lab** | **Judge Demo Mode** |
+| ![Synthetic ECG bench lab](docs/screenshots/showcase/bench-gateway.png) | ![Judge Demo Mode](docs/screenshots/showcase/judge-demo.png) |
 <!-- SCREENSHOT_GALLERY_END -->
 
 | Interface | Functionality | Hosted link |
