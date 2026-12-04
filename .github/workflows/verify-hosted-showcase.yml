@@ -1,0 +1,37 @@
+name: Verify hosted VitalGuard showcase
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check public version, theme and routes without writing data
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          base = "https://vitalguard.wasmer.app"
+          def get(path):
+              request = urllib.request.Request(base + path, headers={"Cache-Control":"no-cache","User-Agent":"VitalGuard hosted verification"})
+              with urllib.request.urlopen(request, timeout=15) as r:
+                  assert r.status == 200, (path, r.status)
+                  return r.read()
+          version = json.loads(get("/api/version"))
+          assert version["version"] == "8.3.0", version
+          assert "judge_demo_mode" in version["features"], version
+          assert json.loads(get("/api/health"))["storage"] in ("sqlite","postgresql")
+          for path, marker in {
+              "/":"Forest & Ivory",
+              "/hospital":"Forest & Ivory",
+              "/live":"Forest & Ivory",
+              "/telemetry":"Forest & Ivory",
+              "/bench-gateway":"Forest & Ivory",
+              "/judge-demo":"Judge Demo Mode",
+              "/sw.js":"forest-ivory-theme-showcase",
+          }.items():
+              assert marker.encode() in get(path), path
+              print(path, "verified")
+          print("Public source markers verified; authenticated interactions and physical Android remain separate acceptance checks.")
+          PY

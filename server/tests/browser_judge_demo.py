@@ -43,8 +43,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator("#criticalScenario").click()
                 page.wait_for_function("document.querySelector('#statusPill').dataset.state === 'critical'", timeout=15000)
                 page.wait_for_function("Number(document.querySelector('#riskNumber').textContent.match(/\\d+/)?.[0]) >= 55", timeout=15000)
-                assert "Bed 4" in page.locator("#patientName").inner_text()
-                assert page.locator("#reasons li").count() >= 1
+                assert page.locator("#bedSelect").input_value() == "4"
+                assert page.locator("#patientName").inner_text().endswith(" · Bed 04")
+                assert page.locator("#reasons li:not(.empty)").count() >= 1
                 page.locator("#recoverScenario").click()
                 page.wait_for_function("document.querySelector('#statusPill').dataset.state === 'stable'", timeout=20000)
                 assert page.locator("#careList").inner_text().strip()
@@ -59,6 +60,9 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert report["mode"] == "Judge Demo Mode"
                 assert report["scope"].startswith("Fictional educational simulation")
                 assert "workspace_key" not in report and "key" not in report
+                assert report["handover"]["scope"] == "synthetic educational summary"
+                assert sum(report["handover"]["counts"].values()) == 12
+                assert not page.evaluate("Object.keys(localStorage).some(k => /workspace.*key/i.test(k))")
                 assert not errors, errors
                 page.close()
             browser.close()
