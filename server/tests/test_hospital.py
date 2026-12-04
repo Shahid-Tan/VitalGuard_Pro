@@ -65,3 +65,53 @@ class HospitalTests(unittest.TestCase):
             self.assertEqual(admin.post(base+"/logout",json={}).status_code,200)
             self.assertEqual(admin.get(base+"/me").status_code,401)
             self.assertEqual(admin.get("/hospital").status_code,200)
+
+    def test_synthetic_patient_record_tracker_permissions_and_snapshots(self):
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,{"VG_HOSPITAL_DB":d+"/hospital.sqlite3","VG_HOSPITAL_SETUP_TOKEN":"x"*40,"VG_HOSPITAL_LOCAL_HTTP":"1"}):
+            hospital.attempts.clear()
+            with registry.lock:
+                registry.sessions.clear()
+                registry.store=None
+            headers={"X-VG-Client":"hospital"}
+            admin=TestClient(app,headers=headers)
+            clinician=TestClient(app,headers=headers)
+            viewer=TestClient(app,headers=headers)
+            base="/api/v1/hospital"
+            setup={"username":"record-admin","password":"record-admin-password-123","setup_token":"x"*40}
+            self.assertEqual(admin.post(base+"/setup",json=setup).status_code,200)
+            self.assertEqual(admin.post(base+"/join",json={}).status_code,200)
+            for username,role,client in (("record-clinician","clinician",clinician),("record-viewer","viewer",viewer)):
+                cred={"username":username,"password":"record-user-password-123"}
+                self.assertEqual(admin.post(base+"/staff",json={**cred,"role":role}).status_code,200)
+                self.assertEqual(client.post(base+"/login",json=cred).status_code,200)
+            state=admin.get(base+"/state").json()
+            patient=state["beds"][0]
+            listing=admin.get(base+"/records")
+            self.assertEqual(listing.status_code,200)
+            first=listing.json()["patients"][0]
+            self.assertEqual(first["bed"],1)
+            self.assertNotIn("name",first)
+            self.assertNotIn("age",first)
+            self.assertEqual(first["records"],[])
+            payload={"bed":patient["id"],"twin_id":patient["twin_id"],"run_id":state["run_id"],
+                     "event_type":"follow_up_required","follow_up_minutes":30}
+            saved=clinician.post(base+"/records",json=payload)
+            self.assertEqual(saved.status_code,200)
+            self.assertEqual(saved.json()["event_type"],"follow_up_required")
+            rows=viewer.get(base+"/records").json()["patients"]
+            entry=rows[0]["records"][0]
+            self.assertEqual(entry["actor"],"record-clinician")
+            self.assertEqual(entry["status"],patient["status"])
+            self.assertAlmostEqual(entry["hr"],patient["hr"])
+            self.assertEqual(entry["follow_up_state"],"pending")
+            self.assertEqual(viewer.post(base+"/records",json=payload).status_code,403)
+            self.assertEqual(clinician.post(base+"/records",json={**payload,"twin_id":"0"*16}).status_code,409)
+            self.assertEqual(clinician.post(base+"/records",json={**payload,"event_type":"follow_up_required","follow_up_minutes":20}).status_code,422)
+            self.assertEqual(clinician.post(base+"/records",json={**payload,"note":"real patient details"}).status_code,422)
+            completed={**payload,"event_type":"follow_up_completed"}
+            completed.pop("follow_up_minutes")
+            self.assertEqual(clinician.post(base+"/records",json=completed).status_code,200)
+            timeline=admin.get(base+"/records").json()["patients"][0]["records"]
+            self.assertEqual(timeline[0]["event_type"],"follow_up_completed")
+            self.assertEqual(timeline[1]["event_type"],"follow_up_required")
+

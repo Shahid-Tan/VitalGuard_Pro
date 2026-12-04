@@ -41,6 +41,21 @@ def db():
         CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES staff(username), expires REAL NOT NULL);
         CREATE TABLE IF NOT EXISTS config(name TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, stamp REAL NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS patient_records(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          run_id TEXT NOT NULL,
+          twin_id TEXT NOT NULL,
+          bed INTEGER NOT NULL,
+          ward TEXT NOT NULL,
+          status TEXT NOT NULL CHECK(status IN ('stable','watch','critical')),
+          hr REAL NOT NULL, spo REAL NOT NULL, sys REAL NOT NULL, dia REAL NOT NULL,
+          temp REAL NOT NULL, rr REAL NOT NULL,
+          event_type TEXT NOT NULL CHECK(event_type IN ('round_reviewed','handover_completed','follow_up_required','follow_up_completed','care_task_checked')),
+          follow_up_minutes INTEGER,
+          recorded_at REAL NOT NULL,
+          actor TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS patient_records_lookup ON patient_records(run_id,twin_id,id DESC);
         """)
         with c:yield c
     finally:c.close()
@@ -183,6 +198,81 @@ class WardTransfer(BaseModel):
 
 def ward_workspace(request):
     return live.registry.get(live.key_id(internal_request(request).headers.get("authorization")))
+
+
+class PatientRecordEntry(BaseModel):
+    """A structured event against a current synthetic virtual bed; intentionally no free-text patient notes."""
+    model_config=ConfigDict(extra="forbid")
+    bed:StrictInt=Field(ge=1,le=100)
+    twin_id:str=Field(min_length=16,max_length=16,pattern=r"^[a-f0-9]{16}$")
+    run_id:str=Field(min_length=32,max_length=32,pattern=r"^[a-f0-9]{32}$")
+    event_type:Literal["round_reviewed","handover_completed","follow_up_required","follow_up_completed","care_task_checked"]
+    follow_up_minutes:StrictInt|None=Field(default=None,ge=15,le=120)
+
+def _record_row(row):
+    item=dict(row)
+    minutes=item.get("follow_up_minutes")
+    item["follow_up_due"]=item["recorded_at"]+minutes*60 if minutes is not None else None
+    if item["follow_up_due"] is None:
+        item["follow_up_state"]=None
+    else:
+        item["follow_up_state"]="overdue" if item["follow_up_due"] < time.time() else "pending"
+    return item
+
+@router.get("/records")
+def patient_records(request:Request):
+    identity(request)
+    with live.registry.lock:
+        w=ward_workspace(request)
+        now=time.time()
+        patients=[]
+        with db() as c:
+            for p in w.beds:
+                rows=c.execute(
+                    "SELECT id,run_id,twin_id,bed,ward,status,hr,spo,sys,dia,temp,rr,event_type,follow_up_minutes,recorded_at,actor "
+                    "FROM patient_records WHERE run_id=? AND twin_id=? ORDER BY id DESC LIMIT 30",
+                    (w.run_id,p["twin_id"])
+                ).fetchall()
+                patients.append({
+                    "bed":p["id"],"twin_id":p["twin_id"],
+                    "patient_code":f"VG-BED-{p['id']:02d}-{p['twin_id'][:4].upper()}",
+                    "ward":p["ward"],"status":p["status"],
+                    "readings":{k:p[k] for k in ("hr","spo","sys","dia","temp","rr")},
+                    "records":[_record_row(r) for r in rows]
+                })
+        return out({"run_id":w.run_id,"generated_at":now,"patients":patients,
+                    "scope":"synthetic training only; not a clinical record system"})
+
+@router.post("/records")
+def add_patient_record(request:Request,entry:PatientRecordEntry):
+    check_mutation(request)
+    actor=identity(request,{"admin","clinician"})
+    if entry.event_type=="follow_up_required":
+        if entry.follow_up_minutes not in (15,30,60,120):
+            raise HTTPException(422,"Choose a supported demo follow-up interval.")
+    elif entry.follow_up_minutes is not None:
+        raise HTTPException(422,"A follow-up interval is only valid for a follow-up request.")
+    with live.registry.lock:
+        w=ward_workspace(request)
+        p=next((item for item in w.beds if item["id"]==entry.bed),None)
+        if not p or w.run_id!=entry.run_id or p["twin_id"]!=entry.twin_id:
+            raise HTTPException(409,"Synthetic patient changed; refresh the ward before recording.")
+        stamp_now=time.time()
+        with db() as c:
+            cur=c.execute(
+                "INSERT INTO patient_records(run_id,twin_id,bed,ward,status,hr,spo,sys,dia,temp,rr,event_type,follow_up_minutes,recorded_at,actor) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (w.run_id,p["twin_id"],p["id"],p["ward"],p["status"],p["hr"],p["spo"],p["sys"],p["dia"],p["temp"],p["rr"],
+                 entry.event_type,entry.follow_up_minutes,stamp_now,actor["username"])
+            )
+            record_id=cur.lastrowid
+            audit(c,actor["username"],f"synthetic patient workflow {entry.event_type} bed {p['id']}")
+            c.execute("DELETE FROM patient_records WHERE id NOT IN (SELECT id FROM patient_records ORDER BY id DESC LIMIT 5000)")
+        return out({"record_id":record_id,"run_id":w.run_id,"twin_id":p["twin_id"],
+                    "patient_code":f"VG-BED-{p['id']:02d}-{p['twin_id'][:4].upper()}",
+                    "event_type":entry.event_type,"recorded_at":stamp_now,
+                    "actor":actor["username"],"scope":"synthetic training only"})
+
 
 @router.get("/wards")
 def wards(request:Request):

@@ -57,7 +57,7 @@ def quality_lab_page():
 
 @app.get("/api/version")
 def version():
-    return JSONResponse({"version":"8.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab"]},headers={"Cache-Control":"no-store"})
+    return JSONResponse({"version":"8.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab","patient_record_tracker"]},headers={"Cache-Control":"no-store"})
 
 @app.get("/telemetry")
 def telemetry_page():
