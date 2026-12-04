@@ -12,12 +12,12 @@ import urllib.error
 import urllib.request
 import zipfile
 
-VERSION = "8.1.0"
+VERSION = "8.3.0"
 PATHS = ["main.py", "requirements.txt", "server", "app/src/main/assets",
          "tools", "Dockerfile", "compose.yaml", "README.md", "PRIVACY.md",
-         "DOWNLOAD.md", "docs/BENCH_GATEWAY_V8.md"]
+         "DOWNLOAD.md", "docs/BENCH_GATEWAY_V8.md", "docs/V8.1.1_STABILITY.md", "docs/V8.2_TREND_LAB.md", "docs/V8.3_HOSPITAL_MANAGEMENT.md"]
 REQUIRED = {"main.py", "requirements.txt", "server/app.py", "server/requirements.txt",
-            "server/bench_gateway.py", "server/bench_gateway.html",
+            "server/ward_management.py", "server/trend_lab.py", "server/bench_gateway.py", "server/bench_gateway.html",
             "server/live.html", "server/hospital.html", "server/telemetry.html",
             "server/sw.js", "app/src/main/assets/index.html"}
 
@@ -67,7 +67,7 @@ def verify(output):
                     raise RuntimeError("Extracted app failed to start")
                 version=json.loads(get("/api/version"))
                 assert version["version"]==VERSION, version
-                assert "synthetic_ecg_waveform" in version["features"]
+                assert {"synthetic_ecg_waveform","experimental_trend_lab","training_ward_management"}.issubset(version["features"])
                 for path, marker in [("/",b"VitalGuard"),("/live",b"VitalGuard"),
                     ("/hospital",b"VitalGuard"),("/telemetry",b"telemetry"),
                     ("/bench-gateway",b"ECG"),("/manifest.webmanifest",b"VitalGuard"),
@@ -78,7 +78,7 @@ def verify(output):
                     raise AssertionError("Gateway should be disabled without keys")
                 except urllib.error.HTTPError as exc:
                     assert exc.code==503, exc.code
-                print("Extracted ZIP startup, API 8.1.0, 8 routes and disabled gateway verified.")
+                print("Extracted ZIP startup, API 8.3.0, 8 routes and disabled gateway verified.")
             except BaseException:
                 log.seek(0)
                 print(log.read(),file=sys.stderr)

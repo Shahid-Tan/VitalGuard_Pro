@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
  private String pendingFileName;
  private byte[] pendingFile;
  private static final String LOCAL="https://appassets.androidplatform.net/index.html";
- private static final String HOSTED="https://vitalguard.wasmer.app/?edition=8.1.0";
+ private static final String HOSTED="https://vitalguard.wasmer.app/?edition=8.3.0";
  @Override public void onCreate(Bundle saved){
   super.onCreate(saved);
   LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(0xff171126);

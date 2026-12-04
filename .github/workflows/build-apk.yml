@@ -79,9 +79,9 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - name: Package and boot-test website deployment source
-        run: python tools/package_website.py website-output/VitalGuard-8.1.0-Hospital-Web.zip
+        run: python tools/package_website.py website-output/VitalGuard-8.3.0-Hospital-Web.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: VitalGuard-8.1.0-Hospital-Web
-          path: website-output/VitalGuard-8.1.0-Hospital-Web.zip
+          name: VitalGuard-8.3.0-Hospital-Web
+          path: website-output/VitalGuard-8.3.0-Hospital-Web.zip
           if-no-files-found: error

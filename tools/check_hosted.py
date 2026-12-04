@@ -28,6 +28,6 @@ def check(origin, expected):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--url",default="https://vitalguard.wasmer.app")
-    p.add_argument("--expect",default="8.1.0")
+    p.add_argument("--expect",default="8.3.0")
     a=p.parse_args()
     check(a.url,a.expect)
