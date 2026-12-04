@@ -11,7 +11,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2B8A83)](#website-interface)
 [![Scope](https://img.shields.io/badge/Scope-Educational%20prototype-886C25)](PRIVACY.md)
 
-[**Download themed Android build**](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15806428878) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
+[**Download themed Android build**](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15806729236) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
 
 </div>
 
@@ -41,10 +41,10 @@ The original ICU simulator, login, hospital training portal, connected ICU, exte
 
 | Theme preview artifact | Download (GitHub sign-in required; artifacts expire) |
 | --- | --- |
-| Android APK | [Forest & Ivory Android build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15806428878) |
-| Website deployment ZIP | [Forest & Ivory website build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15807452709) |
+| Android APK | [Forest & Ivory Android build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15806729236) |
+| Website deployment ZIP | [Forest & Ivory website build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15807873452) |
 
-The existing `v8.3.0-preview` release predates the theme and is retained by the release workflow. The above build artifacts are the verified theme previews, not replacements for the historical release assets. The public Wasmer deployment and physical-device installation have not been verified. Existing screenshots below show the historical 7.3.0 interface.
+The original `v8.3.0-preview` release predates the theme and remains immutable. The release workflow is configured to publish a separate `v8.3.0-forest-ivory-preview` prerelease after its verification gates pass. Until that tag is available, use the verified [APK and website release bundle](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263774975/artifacts/15806939272). Latest verified main build: `5584bedf54cf0a4076be0abcb07637eae0f8fe7c`. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560193) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560185) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263774975). The public Wasmer deployment and physical-device installation have not been verified. Existing screenshots below show the historical 7.3.0 interface.
 
 
 <!-- SCREENSHOT_GALLERY_START -->
@@ -120,7 +120,7 @@ The telemetry path is deliberately isolated from virtual patient beds and the cl
 
 ### Android
 
-1. [Download the themed preview APK artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15806428878) and extract it. Historical releases remain in [Downloads](DOWNLOAD.md).
+1. [Download the themed preview APK artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15806729236) and extract it. Historical releases remain in [Downloads](DOWNLOAD.md).
 2. Verify the checksum supplied with the build artifact; for historical release downloads use their matching checksums in [Downloads](DOWNLOAD.md).
 3. Install using Android's normal installer. Keep Play Protect enabled.
 4. Open the sample workspace. The menu includes a browser shortcut to external test telemetry.
@@ -142,7 +142,7 @@ Open http://127.0.0.1:8080 for the simulator, /live for connected training, /hos
 
 ### Deployment
 
-For the new theme, use the [verified website build artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15807452709). Historical website ZIPs remain in [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
+For the new theme, use the [verified website build artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15807873452). Historical website ZIPs remain in [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
 
 ## Live test-signal demonstration
 

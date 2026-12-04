@@ -1,13 +1,13 @@
 # Download VitalGuard Pro
 
-## 8.3.0 preview — release preparation
+## 8.3.0 Forest & Ivory preview
 
-- [GitHub releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases): choose the 8.3.0 preview once the new publication workflow succeeds.
-- [8.3.0 release workflow](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/release-v8.3.0.yml).
-- [Website and Android CI](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml).
-- [Historical 8.1.0 main build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47169879696): APK and website artifacts (before package hotfix).
+- [Verified Android APK build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15806729236)
+- [Verified website build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183/artifacts/15807873452)
+- [Combined verified release bundle with checksums](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263774975/artifacts/15806939272)
+- [GitHub releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases): a separate `v8.3.0-forest-ivory-preview` prerelease is configured for publication after CI verifies it. The original [8.3.0 preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-preview) is historical and remains unchanged.
 
-Release files: VitalGuard-Pro-8.3.0-Preview.apk, VitalGuard-8.3.0-Hospital-Web.zip, package-info.txt, SHA256SUMS.txt. Do not assume they are published until the release appears with these assets.
+Verified main source: `5584bedf54cf0a4076be0abcb07637eae0f8fe7c`. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560193) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560185) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263774975). GitHub Actions artifacts require sign-in and expire; use the release when published.
 
 Android preview: versionName 8.3.0-preview, versionCode 11, package com.vitalguard.pro.v830preview, minimum Android 8.0 (API 26), target SDK 36. Debug-signed, separate package ID, not production. Keep Play Protect enabled and verify SHA-256. Physical installation and speech tests remain unverified.
 

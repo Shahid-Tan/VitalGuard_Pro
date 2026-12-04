@@ -1,10 +1,10 @@
 # VitalGuard Pro — engineering handover
 
-## Current status — 7.2.1 preview
+## Current status — 8.3.0 Forest & Ivory preview
 
 The current source includes the independent Android/offline simulator, FastAPI SQLite numeric archive, connected /live workspace, /hospital staff authentication, optional SQLite/PostgreSQL checkpoints, digital twins, replay, handover, editable fictional care profiles and schedules, due/overdue reminders, contextual Vita and optional Ollama routing/general chat. The approved ICU monitor artwork is present. The local sample login is still only a demo gate.
 
-Latest verified feature build: a3b626ce30c5003ca89538cdf792d36ab4ca7ccf; [Aurora CI](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833603), [cross-platform CI](https://github.com/Shahid-Tan/VitalGuard-Pro/actions/runs/47090833669). Seven jobs and 19 Python regression tests passed. Android 7.2.1-preview (versionCode 8, com.vitalguard.pro.v721preview) compiled and signature/checksum verification passed. See [DOWNLOAD.md](../DOWNLOAD.md) for current artifacts and [README.md](../README.md) for setup.
+Latest verified themed main build: `5584bedf54cf0a4076be0abcb07637eae0f8fe7c`; [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560183) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560193) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263560185) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263774975). The original simulator layout, animations, role-aware training ward management and backend are retained. All three main workflows and release verification passed. The approved theme PR #7 passed 34 PostgreSQL-enabled regression tests, 33 cross-platform tests with one skip, browser ward transfer/viewer restrictions/report download, Android signature verification and extracted website startup. [Verified release bundle](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263774975/artifacts/15806939272). Android versionCode 11, 8.3.0-preview, com.vitalguard.pro.v830preview. Wasmer deployment and physical phone acceptance remain unverified. See [DOWNLOAD.md](../DOWNLOAD.md).
 
 ### Open verification and engineering priorities
 
