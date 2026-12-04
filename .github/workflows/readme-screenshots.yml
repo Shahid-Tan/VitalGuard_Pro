@@ -47,7 +47,7 @@ jobs:
       - name: Publish verified screenshots and gallery
         run: |
           set -euo pipefail
-          for name in login command-center care-planner connected-icu hospital external-telemetry bench-gateway judge-demo; do
+          for name in login command-center care-planner connected-icu hospital external-telemetry bench-gateway judge-demo quality-lab patient-record-tracker; do
             test -s "docs/screenshots/showcase/$name.png"
           done
           git config user.name "github-actions[bot]"

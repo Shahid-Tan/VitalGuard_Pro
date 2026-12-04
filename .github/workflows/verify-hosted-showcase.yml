@@ -23,7 +23,7 @@ jobs:
                   return r.read()
           version = json.loads(get("/api/version"))
           assert version["version"] == "8.3.0", version
-          assert "judge_demo_mode" in version["features"], version
+          assert {"judge_demo_mode", "signal_quality_lab", "patient_record_tracker"}.issubset(version["features"]), version
           assert json.loads(get("/api/health"))["storage"] in ("sqlite","postgresql")
           for path, marker in {
               "/":"Forest & Ivory",
@@ -32,9 +32,13 @@ jobs:
               "/telemetry":"Forest & Ivory",
               "/bench-gateway":"Forest & Ivory",
               "/judge-demo":"Judge Demo Mode",
-              "/sw.js":"forest-ivory-theme-showcase",
+              "/quality-lab":"Signal Integrity Lab",
+              "/sw.js":"forest-ivory-theme-showcase-final",
           }.items():
               assert marker.encode() in get(path), path
               print(path, "verified")
+          assert b"recordSection" in get("/hospital")
+          report = json.loads(get("/api/v1/quality-lab/demo/nominal"))
+          assert report["method"] == "VG-DQ-1 deterministic integrity checks" and report["status"] == "good"
           print("Public source markers verified; authenticated interactions and physical Android remain separate acceptance checks.")
           PY

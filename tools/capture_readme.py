@@ -68,6 +68,13 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#adminPanel").wait_for(state="visible")
             page.locator("#beds .bed").first.wait_for()
             capture(page,"hospital")
+            page.locator("#recordBoard").wait_for(state="visible")
+            page.wait_for_function("document.querySelector('#recordBoard').textContent.includes('VG-BED-01-')")
+            page.locator("#recordEvent").select_option("handover_completed")
+            page.locator("#recordSave").click()
+            page.wait_for_function("document.querySelector('#recordTimeline').textContent.includes('Shift handover completed')")
+            page.locator("#recordSection").scroll_into_view_if_needed()
+            capture(page,"patient-record-tracker")
             page.close()
 
             page = new_page()
@@ -117,6 +124,13 @@ with tempfile.TemporaryDirectory() as tmp:
             page.wait_for_function("document.querySelector('#statusPill').dataset.state === 'critical'",timeout=15000)
             capture(page,"judge-demo",True)
             page.close()
+            page = new_page()
+            page.goto(base+"/quality-lab")
+            page.locator('[data-scenario="duplicate"]').click()
+            page.locator("#analyze").click()
+            page.wait_for_function("document.querySelector('#statusBadge').textContent==='POOR'")
+            capture(page,"quality-lab",True)
+            page.close()
             browser.close()
     finally:
         server.terminate()
@@ -126,7 +140,7 @@ readme = Path("README.md")
 s = readme.read_text()
 start = "<!-- SCREENSHOT_GALLERY_START -->"
 end = "<!-- SCREENSHOT_GALLERY_END -->"
-gallery = "Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated fictional workspaces and synthetic signals. These are source-build screenshots, not evidence of hosted deployment.\n\n| Login | ICU command center |\n| --- | --- |\n| ![Forest & Ivory login](docs/screenshots/showcase/login.png) | ![ICU command center](docs/screenshots/showcase/command-center.png) |\n| **Patient care planner** | **Connected ICU** |\n| ![Patient care planner](docs/screenshots/showcase/care-planner.png) | ![Connected ICU](docs/screenshots/showcase/connected-icu.png) |\n| **Hospital training portal** | **External test telemetry** |\n| ![Hospital training portal](docs/screenshots/showcase/hospital.png) | ![External test telemetry](docs/screenshots/showcase/external-telemetry.png) |\n| **ECG bench lab** | **Judge Demo Mode** |\n| ![Synthetic ECG bench lab](docs/screenshots/showcase/bench-gateway.png) | ![Judge Demo Mode](docs/screenshots/showcase/judge-demo.png) |\n"
+gallery = "Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated fictional workspaces and synthetic signals. These are source-build screenshots, not evidence of hosted deployment.\n\n| Login | ICU command center |\n| --- | --- |\n| ![Forest & Ivory login](docs/screenshots/showcase/login.png) | ![ICU command center](docs/screenshots/showcase/command-center.png) |\n| **Patient care planner** | **Connected ICU** |\n| ![Patient care planner](docs/screenshots/showcase/care-planner.png) | ![Connected ICU](docs/screenshots/showcase/connected-icu.png) |\n| **Hospital training portal** | **External test telemetry** |\n| ![Hospital training portal](docs/screenshots/showcase/hospital.png) | ![External test telemetry](docs/screenshots/showcase/external-telemetry.png) |\n| **ECG bench lab** | **Judge Demo Mode** |\n| ![Synthetic ECG bench lab](docs/screenshots/showcase/bench-gateway.png) | ![Judge Demo Mode](docs/screenshots/showcase/judge-demo.png) |\n| **Signal Integrity Lab** | **Patient record tracker** |\n| ![Signal Integrity Lab](docs/screenshots/showcase/quality-lab.png) | ![Patient record tracker](docs/screenshots/showcase/patient-record-tracker.png) |\n"
 if s.count(start)!=1 or s.count(end)!=1:
     raise RuntimeError("README gallery markers missing")
 readme.write_text(s.split(start)[0]+start+"\n"+gallery+end+s.split(end)[1])

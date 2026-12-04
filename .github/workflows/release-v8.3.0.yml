@@ -41,7 +41,9 @@ jobs:
         run: |
           grep -F "versionName '8.3.0-preview'" app/build.gradle
           grep -F 'Forest & Ivory — visual palette only' app/src/main/assets/index.html
-          grep -F "vitalguard-v8-3-forest-ivory-theme" server/sw.js
+          grep -F "vitalguard-v8-3-forest-ivory-theme-showcase-final" server/sw.js
+          grep -F "signal_quality_lab" server/app.py
+          grep -F "patient_record_tracker" server/app.py
       - run: pip install -r requirements.txt httpx==0.28.1
       - run: python -m unittest discover -s server/tests -v
       - uses: actions/download-artifact@v4
@@ -95,9 +97,9 @@ jobs:
         run: |
           set -euo pipefail
           (cd release && sha256sum -c SHA256SUMS.txt)
-          if gh release view v8.3.0-showcase-preview >/dev/null 2>&1; then
+          if gh release view v8.3.0-final-showcase-preview >/dev/null 2>&1; then
             echo "Existing release retained; no assets overwritten."
             exit 0
           fi
-          gh release create v8.3.0-showcase-preview release/* --target "$SOURCE_SHA" --title "VitalGuard Pro 8.3.0 — Forest & Ivory Judge Showcase Preview" --prerelease --notes "Forest & Ivory theme and guided synthetic Judge Demo Mode; original simulator and hospital workflows retained. Educational synthetic bench gateway, ECG lab, experimental descriptive trend analysis and role-aware hospital training ward management. APK debug-signed, signature/package/checksum checked; website ZIP boot-tested after extraction with API 8.3.0. Android 8.0+, target API 36. No clinical use, physical-device testing or Wasmer deployment verified. Gateway disabled by default; volatile recordings. Keep previous releases and Play Protect enabled."
-          gh release view v8.3.0-showcase-preview --json url,assets
+          gh release create v8.3.0-final-showcase-preview release/* --target "$SOURCE_SHA" --title "VitalGuard Pro 8.3.0 — Forest & Ivory Final Educational Showcase" --prerelease --notes "Forest & Ivory theme, guided synthetic Judge Demo Mode, VG-DQ-1 Signal Integrity Lab and synthetic patient record tracker; original simulator and hospital workflows retained. Educational synthetic bench gateway, ECG lab, experimental descriptive trend analysis and role-aware hospital training ward management. APK debug-signed, signature/package/checksum checked; website ZIP boot-tested after extraction with API 8.3.0. Android 8.0+, target API 36. No clinical use, physical-device testing or Wasmer deployment verified. Gateway disabled by default; volatile recordings. Keep previous releases and Play Protect enabled."
+          gh release view v8.3.0-final-showcase-preview --json url,assets
