@@ -39,6 +39,16 @@ with tempfile.TemporaryDirectory() as d:
             admin.locator("#count").fill("14")
             admin.locator("#resize").click()
             viewer.wait_for_function("document.querySelectorAll('#beds .bed').length===14")
+            assert viewer.locator("#wardTransfer").is_disabled()
+            admin.locator("#wardTarget").select_option("Training observation")
+            admin.once("dialog",lambda dialog:dialog.accept())
+            admin.locator("#wardTransfer").click()
+            viewer.wait_for_function("Array.from(document.querySelector('#wardFilter').options).some(o=>o.value==='Training observation')")
+            viewer.locator("#wardFilter").select_option("Training observation")
+            viewer.wait_for_function("document.querySelectorAll('#beds .bed').length===1")
+            with viewer.expect_download() as download:
+                viewer.locator("#wardReport").click()
+            assert download.value.suggested_filename=="VitalGuard-training-ward-report.json"
             assert viewer.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"Mobile overflow"
             viewer.locator("#leave").click()
             viewer.locator("#loginForm").wait_for(state="visible")

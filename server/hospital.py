@@ -4,12 +4,12 @@ from contextlib import contextmanager
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Literal
 if __package__:
-    from . import live
+    from . import live, ward_management
 else:
-    import live
+    import live, ward_management
 
 router=APIRouter(prefix="/api/v1/hospital")
 COOKIE="vg_hospital_session"
@@ -172,3 +172,50 @@ def handover(request:Request):
 @router.post("/vita")
 def vita(request:Request,q:live.VitaQuestion):
     check_mutation(request);identity(request);return live.vita(internal_request(request),q)
+
+class WardTransfer(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    bed:StrictInt=Field(ge=1,le=100)
+    twin_id:str=Field(min_length=16,max_length=16,pattern=r"^[a-f0-9]{16}$")
+    run_id:str=Field(min_length=32,max_length=32,pattern=r"^[a-f0-9]{32}$")
+    from_ward:str=Field(max_length=40)
+    to_ward:str=Field(max_length=40)
+
+def ward_workspace(request):
+    return live.registry.get(live.key_id(internal_request(request).headers.get("authorization")))
+
+@router.get("/wards")
+def wards(request:Request):
+    identity(request)
+    with live.registry.lock:
+        w=ward_workspace(request)
+        return out(dict(run_id=w.run_id,tick=w.tick,wards=ward_management.summarize(w),
+                        allowed_wards=list(ward_management.WARDS),scope="synthetic training only"))
+
+@router.post("/wards/transfer")
+def transfer_ward(request:Request,a:WardTransfer):
+    check_mutation(request)
+    actor=identity(request,{"admin"})
+    if a.to_ward not in ward_management.WARDS:raise HTTPException(422,"Unknown training ward")
+    with live.registry.lock:
+        w=ward_workspace(request)
+        p=next((p for p in w.beds if p["id"]==a.bed),None)
+        if not p or w.run_id!=a.run_id or p["twin_id"]!=a.twin_id or p["ward"]!=a.from_ward:
+            raise HTTPException(409,"Virtual bed changed; refresh")
+        if p["ward"]!=a.to_ward:
+            old=p["ward"]
+            p["ward"]=a.to_ward
+            w.log("Ward transfer",f"Bed {a.bed}: {old} to {a.to_ward}")
+            w.revision+=1
+            live.registry.save(live.key_id(internal_request(request).headers.get("authorization")),w,True)
+            with db() as c:audit(c,actor["username"],f"training ward transfer bed {a.bed}")
+        return live.response(w)
+
+@router.get("/ward-report")
+def ward_report(request:Request,ward:str|None=None):
+    user=identity(request)
+    with live.registry.lock:
+        w=ward_workspace(request)
+        if ward is not None and ward not in {p["ward"] for p in w.beds}:
+            raise HTTPException(404,"No active virtual beds in ward")
+        return out(ward_management.report(w,user["role"],ward))
