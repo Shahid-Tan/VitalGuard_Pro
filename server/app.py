@@ -15,11 +15,13 @@ if __package__:
     from .hospital import router as hospital_router
     from .telemetry import router as telemetry_router
     from .bench_gateway import router as bench_gateway_router
+    from .quality_lab import router as quality_lab_router
 else:
     from live import router as live_router
     from hospital import router as hospital_router
     from telemetry import router as telemetry_router
     from bench_gateway import router as bench_gateway_router
+    from quality_lab import router as quality_lab_router
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "app" / "src" / "main" / "assets"
@@ -32,6 +34,7 @@ app.include_router(live_router)
 app.include_router(hospital_router)
 app.include_router(telemetry_router)
 app.include_router(bench_gateway_router)
+app.include_router(quality_lab_router)
 
 @app.middleware('http')
 async def bench_no_cache(request: Request, call_next):
@@ -48,9 +51,13 @@ def bench_gateway_page():
 def judge_demo_page():
     return FileResponse(ROOT / 'server' / 'judge_demo.html', headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff'})
 
+@app.get('/quality-lab')
+def quality_lab_page():
+    return FileResponse(ROOT / 'server' / 'quality_lab.html', headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff'})
+
 @app.get("/api/version")
 def version():
-    return JSONResponse({"version":"8.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode"]},headers={"Cache-Control":"no-store"})
+    return JSONResponse({"version":"8.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab"]},headers={"Cache-Control":"no-store"})
 
 @app.get("/telemetry")
 def telemetry_page():

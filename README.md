@@ -69,6 +69,7 @@ Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated ficti
 | **Hospital training portal** | Role-based staff access, audit trail, care activities | [/hospital](https://vitalguard.wasmer.app/hospital) |
 | **External signal lab** | Numeric test readings, sample timestamps, sequence, history and stale indicators | [/telemetry](https://vitalguard.wasmer.app/telemetry) |
 | **Judge Demo Mode** | Guided live scenario, explainable score contributors, care snapshot and downloadable synthetic handover brief | [/judge-demo](https://vitalguard.wasmer.app/judge-demo) |
+| **Signal Integrity &amp; Data Quality Lab** | Completeness, freshness, cadence, duplicates, flatlines and input-sanity scenarios with downloadable reports | [/quality-lab](https://vitalguard.wasmer.app/quality-lab) · [Research notes](docs/SIGNAL_QUALITY_LAB.md) |
 | **Vita assistant** | Contextual text and voice replies about fictional patients and care tasks | In the app and connected interfaces |
 
 **Hosted acceptance:** [Public API version](https://vitalguard.wasmer.app/api/version) returned 8.3.0 but did not advertise `judge_demo_mode` in [hosted check 47265565693](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693). Wasmer is serving an earlier package. Redeploy the published showcase ZIP and rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). GitHub release publication does not deploy Wasmer.
@@ -143,7 +144,7 @@ python -m pip install -r server/requirements.txt
 python -m uvicorn server.app:app --host 127.0.0.1 --port 8080 --workers 1
 ```
 
-Open http://127.0.0.1:8080 for the simulator, /judge-demo for the guided presenter walkthrough, /live for connected training, /hospital for the staff portal, and /telemetry for the external signal lab.
+Open http://127.0.0.1:8080 for the simulator, /judge-demo for the guided presenter walkthrough, /quality-lab for signal integrity checks, /live for connected training, /hospital for the staff portal, and /telemetry for the external signal lab.
 
 ### Deployment
 
