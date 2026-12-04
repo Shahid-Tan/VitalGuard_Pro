@@ -1,4 +1,4 @@
-name: Publish VitalGuard Pro 8.3.0 preview
+name: Publish VitalGuard Pro 8.4.0 preview
 on:
   workflow_run:
     workflows: ["Aurora Intelligence checks"]
@@ -39,44 +39,46 @@ jobs:
           python-version: '3.12'
       - name: Require release source version and approved theme
         run: |
-          grep -F "versionName '8.3.0-preview'" app/build.gradle
+          grep -F "versionName '8.4.0-preview'" app/build.gradle
           grep -F 'Forest & Ivory — visual palette only' app/src/main/assets/index.html
-          grep -F "vitalguard-v8-3-forest-ivory-theme-showcase-final" server/sw.js
+          grep -F "vitalguard-v8-4-forest-ivory-stability" server/sw.js
           grep -F "signal_quality_lab" server/app.py
           grep -F "patient_record_tracker" server/app.py
+          grep -F "stability_recovery" server/app.py
+          test -s tools/sqlite_recovery.py
       - run: pip install -r requirements.txt httpx==0.28.1
       - run: python -m unittest discover -s server/tests -v
       - uses: actions/download-artifact@v4
         with:
-          name: VitalGuard-Pro-8.3.0-Android-Preview
+          name: VitalGuard-Pro-8.4.0-Android-Preview
           path: release
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
-          name: VitalGuard-8.3.0-Hospital-Web
+          name: VitalGuard-8.4.0-Hospital-Web
           path: release
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
-      - run: python tools/package_website.py --verify-only release/VitalGuard-8.3.0-Hospital-Web.zip
+      - run: python tools/package_website.py --verify-only release/VitalGuard-8.4.0-Hospital-Web.zip
       - name: Verify APK and release checksums
         run: |
           set -euo pipefail
           sdk="$ANDROID_HOME/build-tools/35.0.0"
           if [ ! -x "$sdk/apksigner" ]; then "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"; fi
           cd release
-          sha256sum -c VitalGuard-Pro-8.3.0-Preview.sha256
-          "$sdk/apksigner" verify --verbose --print-certs VitalGuard-Pro-8.3.0-Preview.apk
-          "$sdk/aapt" dump badging VitalGuard-Pro-8.3.0-Preview.apk > package-info.txt
-          grep -F "name='com.vitalguard.pro.v830preview'" package-info.txt
-          grep -F "versionCode='11'" package-info.txt
-          grep -F "versionName='8.3.0-preview'" package-info.txt
-          sha256sum VitalGuard-Pro-8.3.0-Preview.apk VitalGuard-8.3.0-Hospital-Web.zip package-info.txt > SHA256SUMS.txt
+          sha256sum -c VitalGuard-Pro-8.4.0-Preview.sha256
+          "$sdk/apksigner" verify --verbose --print-certs VitalGuard-Pro-8.4.0-Preview.apk
+          "$sdk/aapt" dump badging VitalGuard-Pro-8.4.0-Preview.apk > package-info.txt
+          grep -F "name='com.vitalguard.pro.v840preview'" package-info.txt
+          grep -F "versionCode='12'" package-info.txt
+          grep -F "versionName='8.4.0-preview'" package-info.txt
+          sha256sum VitalGuard-Pro-8.4.0-Preview.apk VitalGuard-8.4.0-Hospital-Web.zip package-info.txt > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-          rm VitalGuard-Pro-8.3.0-Preview.sha256
+          rm VitalGuard-Pro-8.4.0-Preview.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: Verified-VitalGuard-8.3.0-Release
+          name: Verified-VitalGuard-8.4.0-Release
           path: release/
           if-no-files-found: error
   publish:
@@ -87,7 +89,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Verified-VitalGuard-8.3.0-Release
+          name: Verified-VitalGuard-8.4.0-Release
           path: release
       - name: Publish verified educational prerelease
         env:
@@ -97,9 +99,9 @@ jobs:
         run: |
           set -euo pipefail
           (cd release && sha256sum -c SHA256SUMS.txt)
-          if gh release view v8.3.0-final-showcase-preview >/dev/null 2>&1; then
+          if gh release view v8.4.0-stability-preview >/dev/null 2>&1; then
             echo "Existing release retained; no assets overwritten."
             exit 0
           fi
-          gh release create v8.3.0-final-showcase-preview release/* --target "$SOURCE_SHA" --title "VitalGuard Pro 8.3.0 — Forest & Ivory Final Educational Showcase" --prerelease --notes "Forest & Ivory theme, guided synthetic Judge Demo Mode, VG-DQ-1 Signal Integrity Lab and synthetic patient record tracker; original simulator and hospital workflows retained. Educational synthetic bench gateway, ECG lab, experimental descriptive trend analysis and role-aware hospital training ward management. APK debug-signed, signature/package/checksum checked; website ZIP boot-tested after extraction with API 8.3.0. Android 8.0+, target API 36. No clinical use, physical-device testing or Wasmer deployment verified. Gateway disabled by default; volatile recordings. Keep previous releases and Play Protect enabled."
-          gh release view v8.3.0-final-showcase-preview --json url,assets
+          gh release create v8.4.0-stability-preview release/* --target "$SOURCE_SHA" --title "VitalGuard Pro 8.4.0 — Stability & Recovery Educational Preview" --prerelease --notes "Stability and recovery: new-run reconnection, bounded retry, reduced rendering work, archive timeout and SQLite backup utility; Forest & Ivory, Judge Demo, signal lab and synthetic record tracker retained; original simulator and hospital workflows retained. Educational synthetic bench gateway, ECG lab, experimental descriptive trend analysis and role-aware hospital training ward management. APK debug-signed, signature/package/checksum checked; website ZIP boot-tested after extraction with API 8.4.0. Android 8.0+, target API 36. No clinical use, physical-device testing or Wasmer deployment verified. Gateway disabled by default; volatile recordings. Keep previous releases and Play Protect enabled."
+          gh release view v8.4.0-stability-preview --json url,assets

@@ -1,6 +1,10 @@
 # VitalGuard Pro — engineering handover
 
-## Current status — 8.3.0 Forest & Ivory Showcase preview
+## Current status — 8.4.0 stability source candidate
+
+V8.4 adds new-run reconnection, bounded HTTP retries, lower waveform rendering workload, archive timeout/threaded database writes, WebView lifecycle recovery and local non-overwriting SQLite recovery. [Engineering notes](V8.4_STABILITY.md). The new release must pass CI; V8.3 final showcase is retained. Emulator smoke is not physical-device acceptance. No measured speed, battery or clinical performance claim is made.
+
+### V8.3 baseline (historical verification)
 
 The current source includes the independent Android/offline simulator, FastAPI SQLite numeric archive, connected /live workspace, /hospital staff authentication, optional SQLite/PostgreSQL checkpoints, digital twins, replay, handover, editable fictional care profiles and schedules, due/overdue reminders, contextual Vita and optional Ollama routing/general chat. The approved ICU monitor artwork is present. The local sample login is still only a demo gate.
 

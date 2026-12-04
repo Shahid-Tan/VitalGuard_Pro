@@ -18,9 +18,11 @@ def check(origin, expected):
     version=json.loads(get("/api/version"))
     if version.get("version")!=expected:
         raise RuntimeError("Expected "+expected+", received "+str(version.get("version")))
+    if expected=="8.4.0" and not {"judge_demo_mode","signal_quality_lab","patient_record_tracker","stability_recovery","sqlite_backup_tool"}.issubset(version.get("features",[])):
+        raise RuntimeError("Expected V8.4 features are absent")
     health=json.loads(get("/api/health"))
     if health.get("storage")!="sqlite":raise RuntimeError("Archive health check failed")
-    for path,marker in [("/",b"VitalGuard"),("/live",b"VitalGuard"),("/hospital",b"VitalGuard"),("/telemetry",b"telemetry"),("/bench-gateway",b"ECG")]:
+    for path,marker in [("/",b"VitalGuard"),("/live",b"VitalGuard"),("/hospital",b"VitalGuard"),("/telemetry",b"telemetry"),("/bench-gateway",b"ECG"),("/judge-demo",b"Judge Demo Mode"),("/quality-lab",b"Signal Integrity Lab")]:
         if marker.lower() not in get(path).lower():raise RuntimeError("Unexpected response: "+path)
         print("OK",path)
     print("Hosted version and basic routes verified; no authenticated or physical-device test performed.")
@@ -28,6 +30,6 @@ def check(origin, expected):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--url",default="https://vitalguard.wasmer.app")
-    p.add_argument("--expect",default="8.3.0")
+    p.add_argument("--expect",default="8.4.0")
     a=p.parse_args()
     check(a.url,a.expect)

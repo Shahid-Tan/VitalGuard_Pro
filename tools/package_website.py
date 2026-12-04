@@ -12,14 +12,14 @@ import urllib.error
 import urllib.request
 import zipfile
 
-VERSION = "8.3.0"
+VERSION = "8.4.0"
 PATHS = ["main.py", "requirements.txt", "server", "app/src/main/assets",
          "tools", "Dockerfile", "compose.yaml", "README.md", "PRIVACY.md",
-         "DOWNLOAD.md", "docs/BENCH_GATEWAY_V8.md", "docs/V8.1.1_STABILITY.md", "docs/V8.2_TREND_LAB.md", "docs/V8.3_HOSPITAL_MANAGEMENT.md", "docs/SIGNAL_QUALITY_LAB.md", "docs/PATIENT_RECORD_TRACKER.md"]
+         "DOWNLOAD.md", "docs/BENCH_GATEWAY_V8.md", "docs/V8.1.1_STABILITY.md", "docs/V8.2_TREND_LAB.md", "docs/V8.3_HOSPITAL_MANAGEMENT.md", "docs/SIGNAL_QUALITY_LAB.md", "docs/PATIENT_RECORD_TRACKER.md", "docs/V8.4_STABILITY.md"]
 REQUIRED = {"main.py", "requirements.txt", "server/app.py", "server/requirements.txt",
             "server/ward_management.py", "server/trend_lab.py", "server/bench_gateway.py", "server/bench_gateway.html",
             "server/live.html", "server/hospital.html", "server/telemetry.html", "server/judge_demo.html", "server/quality_lab.html", "server/quality_lab.py", "server/signal_quality.py", "server/hospital.py",
-            "server/sw.js", "app/src/main/assets/index.html"}
+            "tools/sqlite_recovery.py", "server/sw.js", "app/src/main/assets/index.html"}
 
 def build(output):
     output = Path(output).resolve()
@@ -67,14 +67,14 @@ def verify(output):
                     raise RuntimeError("Extracted app failed to start")
                 version=json.loads(get("/api/version"))
                 assert version["version"]==VERSION, version
-                assert {"synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab","patient_record_tracker"}.issubset(version["features"])
+                assert {"synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab","patient_record_tracker","stability_recovery","sqlite_backup_tool"}.issubset(version["features"])
                 for path, marker in [("/",b"VitalGuard"),("/live",b"VitalGuard"),
                     ("/hospital",b"VitalGuard"),("/telemetry",b"telemetry"),
                     ("/bench-gateway",b"ECG"),("/judge-demo",b"Judge Demo Mode"),("/quality-lab",b"Signal Integrity Lab"),("/manifest.webmanifest",b"VitalGuard"),
                     ("/sw.js",b"bench-gateway"),("/icons/icon-192.png",b"PNG")]:
                     assert marker.lower() in get(path).lower(), path
                 assert b"Forest & Ivory" in get("/")
-                assert b"forest-ivory-theme-showcase-final" in get("/sw.js")
+                assert b"v8-4-forest-ivory-stability" in get("/sw.js")
                 assert b"recordSection" in get("/hospital")
                 report = json.loads(get("/api/v1/quality-lab/demo/nominal"))
                 assert report["method"] == "VG-DQ-1 deterministic integrity checks"
@@ -85,7 +85,7 @@ def verify(output):
                     raise AssertionError("Gateway should be disabled without keys")
                 except urllib.error.HTTPError as exc:
                     assert exc.code==503, exc.code
-                print("Extracted ZIP startup, API 8.3.0, 10 routes, theme, quality lab API, record tracker and disabled gateway verified.")
+                print("Extracted ZIP startup, API 8.4.0, 10 routes, theme, quality lab API, record tracker and disabled gateway verified.")
             except BaseException:
                 log.seek(0)
                 print(log.read(),file=sys.stderr)

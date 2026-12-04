@@ -1,6 +1,6 @@
 <div align="center">
 
-# VitalGuard Pro · 8.3.0
+# VitalGuard Pro · 8.4.0 stability preview (source)
 
 ### Intelligent ICU Simulation & Live Bench Telemetry
 
@@ -11,13 +11,19 @@
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2B8A83)](#website-interface)
 [![Scope](https://img.shields.io/badge/Scope-Educational%20prototype-886C25)](PRIVACY.md)
 
-[**Download showcase APK**](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
+[**Downloads and release status**](DOWNLOAD.md) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
 
 </div>
 
 > **Educational simulation only.** VitalGuard Pro is not a clinically validated medical device. Do not enter real patient information or actual hospital credentials, or use it for diagnosis, treatment, medication decisions or clinical alarms.
 >
 > **Project provenance:** This repository continues the pre-existing [VitalGuard-Pro project](https://github.com/Shahid-Tan/VitalGuard-Pro). [SOURCE_HISTORY.md](SOURCE_HISTORY.md) records all 161 original commits with their original dates and links. Repository import and release dates are not the original development timeline.
+
+## V8.4 Stability & Recovery
+
+Current source adds bounded HTTP retries, recovery when a connected simulator starts a new run, reduced waveform rendering work, bounded archive sync, threaded SQLite archive operations, Android lifecycle/renderer recovery, and a non-destructive SQLite backup/restore CLI. See [V8.4 engineering notes](docs/V8.4_STABILITY.md). The prerelease `v8.4.0-stability-preview` is configured to publish only after its release gates pass. Check [Actions](https://github.com/Shahid-Tan/VitalGuard_Pro/actions) and [Releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases) for actual results. Physical-device testing, benchmark measurements and Wasmer rollout remain separate.
+
+[Last published V8.3 final showcase](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-final-showcase-preview) is retained for rollback. The screenshots below represent V8.3; the V8.4 layout and approved palette are preserved.
 
 ## Project overview
 

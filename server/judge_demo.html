@@ -18,7 +18,7 @@
   <div class="toplinks"><span class="statusbar" id="connection"><i class="dot"></i><span id="connectionText">Demo not started</span></span><a class="home" href="/">MAIN DASHBOARD ↗</a></div>
 </header>
 <section class="hero">
-  <div><div class="eyebrow">PRESENTER MODE · 8.3.0 PREVIEW</div><h1>From signal to <span>understanding.</span></h1><p>A guided, interactive walkthrough of the VitalGuard Pro simulation: observe a baseline, introduce a synthetic change, inspect the explanation and restore the scenario.</p><div class="hero-actions"><button class="primary" id="startDemo">▶ Start live showcase</button><button class="dark-button" id="resetDemo" disabled>↻ Reset showcase</button><button id="exportReport" disabled>↓ Export judge brief</button></div></div>
+  <div><div class="eyebrow">PRESENTER MODE · 8.4.0 PREVIEW</div><h1>From signal to <span>understanding.</span></h1><p>A guided, interactive walkthrough of the VitalGuard Pro simulation: observe a baseline, introduce a synthetic change, inspect the explanation and restore the scenario.</p><div class="hero-actions"><button class="primary" id="startDemo">▶ Start live showcase</button><button class="dark-button" id="resetDemo" disabled>↻ Reset showcase</button><button id="exportReport" disabled>↓ Export judge brief</button></div></div>
   <div class="hero-art" aria-hidden="true"><div class="orb"><div class="orb-inner"><span>⌁</span></div></div><div class="orbit-label">LIVE SYNTHETIC SIGNALS</div></div>
 </section>
 <section class="metrics" aria-label="Live showcase summary">
@@ -162,7 +162,7 @@ async function exportReport(){
   if(!state.started)return;
   try{
     const handover=await request('/handover','GET');
-    const report={project:'VitalGuard Pro',mode:'Judge Demo Mode',version:'8.3.0-preview',generated_at:new Date().toISOString(),scope:'Fictional educational simulation only; not clinical evidence.',workspace:'Private temporary demo workspace; credential intentionally excluded.',handover:handover};
+    const report={project:'VitalGuard Pro',mode:'Judge Demo Mode',version:'8.4.0-preview',generated_at:new Date().toISOString(),scope:'Fictional educational simulation only; not clinical evidence.',workspace:'Private temporary demo workspace; credential intentionally excluded.',handover:handover};
     const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='VitalGuard-Pro-Judge-Brief.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
     markStory(5);notify('Judge brief exported without the workspace key.');

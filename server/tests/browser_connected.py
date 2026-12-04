@@ -121,6 +121,29 @@ try:
         local.locator("#localCareBed").select_option("1")
         assert local.locator("#lcName").input_value()=="Offline Demo Alex"
         assert "COMPLETED" in local.locator("#localCareSchedule .callout").filter(has_text="Offline check").inner_text()
+        # Use an isolated page with no socket, so a lower revision from a new run is deterministic.
+        recovery=browser.new_page()
+        recovery.on("pageerror",lambda err:errors.append(str(err)))
+        recovery.goto("http://127.0.0.1:8765/live")
+        recovery.evaluate("""() => { active=true; credential='b'.repeat(64); }""")
+        state=recovery.request.post("http://127.0.0.1:8765/api/v1/live/join",headers={"Authorization":"Bearer "+"b"*64},data={}).json()
+        recovery.evaluate("""s => { accept({...s,revision:100},sessionEpoch,'test'); accept({...s,revision:1},sessionEpoch,'test'); }""",state)
+        assert recovery.evaluate("last.revision")==100
+        recovery.evaluate("""s => accept({...s,run_id:'c'.repeat(32),revision:1},sessionEpoch,'test')""",state)
+        assert recovery.evaluate("last.revision")==1
+        attempts=[]
+        def fail_twice(route):
+            attempts.append(1)
+            if len(attempts)<=2:
+                route.abort()
+            else:
+                route.continue_()
+        recovery.route("**/api/v1/live/state",fail_twice)
+        recovery.evaluate("startPolling(sessionEpoch)")
+        recovery.wait_for_function("document.querySelector('#connection').textContent.includes('Connection lost')")
+        recovery.wait_for_function("document.querySelector('#connection').textContent.includes('Connected')",timeout=15000)
+        assert len(attempts)>=3
+        recovery.close()
         assert not errors,errors
         browser.close()
     print("Desktop/mobile Chromium connected care, voice-loop test doubles, offline care persistence, replay and handover passed.")

@@ -1,8 +1,14 @@
 # Download VitalGuard Pro
 
+## 8.4.0 stability preview — source candidate
+
+The `v8.4.0-stability-preview` release is configured to publish verified APK, website ZIP, checksums and metadata after the release workflow succeeds. Confirm the tag and assets in [Releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases) before downloading. [Stability notes and backup commands](docs/V8.4_STABILITY.md). Android uses package `com.vitalguard.pro.v840preview`, versionCode 12 and Android 8.0+; this separate debug-signed preview does not automatically import local V8.3 data. Physical testing and hosted deployment are not established.
+
+[Published V8.3 final showcase](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-final-showcase-preview) remains the fallback.
+
 ## Final showcase release synchronization
 
-The new `v8.3.0-final-showcase-preview` prerelease is configured for publication after expanded checks. Confirm it appears under [Releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases) before downloading. The public downloads below remain the earlier showcase without the later quality lab and record tracker. [Final acceptance checklist](docs/FINAL_ACCEPTANCE.md).
+The `v8.3.0-final-showcase-preview` prerelease is published. Confirm it appears under [Releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases) before downloading. The public downloads below remain the earlier showcase without the later quality lab and record tracker. [Final acceptance checklist](docs/FINAL_ACCEPTANCE.md).
 
 ## 8.3.0 Forest & Ivory Showcase preview — published
 

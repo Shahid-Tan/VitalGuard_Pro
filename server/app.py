@@ -10,6 +10,7 @@ from pathlib import Path
 from contextlib import contextmanager
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response, JSONResponse
+from starlette.concurrency import run_in_threadpool
 if __package__:
     from .live import router as live_router
     from .hospital import router as hospital_router
@@ -57,7 +58,7 @@ def quality_lab_page():
 
 @app.get("/api/version")
 def version():
-    return JSONResponse({"version":"8.3.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab","patient_record_tracker"]},headers={"Cache-Control":"no-store"})
+    return JSONResponse({"version":"8.4.0","scope":"synthetic training only","features":["patient_profiles","care_timetable","care_reminders","contextual_vita","external_bench_telemetry","bench_gateway","synthetic_ecg_waveform","experimental_trend_lab","training_ward_management","judge_demo_mode","signal_quality_lab","patient_record_tracker","stability_recovery","sqlite_backup_tool"]},headers={"Cache-Control":"no-store"})
 
 @app.get("/telemetry")
 def telemetry_page():
@@ -176,7 +177,7 @@ def icon(size: int):
 def health():
     with database() as conn:
         conn.execute("SELECT 1")
-    return {"status":"ok","storage":"sqlite","scope":"synthetic educational archive"}
+    return JSONResponse({"status":"ok","storage":"sqlite","scope":"synthetic educational archive"}, headers={"Cache-Control":"no-store"})
 
 @app.post("/api/archive/sync")
 async def sync(request: Request):
@@ -193,6 +194,9 @@ async def sync(request: Request):
     if not isinstance(data,dict) or set(data)!={"rows"} or not isinstance(data["rows"],list) or len(data["rows"])>MAX_ROWS:
         raise HTTPException(422,"Expected a bounded synthetic archive.")
     rows=[validate_row(row) for row in data["rows"]]
+    return await run_in_threadpool(store_archive, wid, rows)
+
+def store_archive(wid, rows):
     # Per-workspace bearer capability; only its hash is stored. No real identity or patient names.
     with database() as conn:
         conn.execute("INSERT OR IGNORE INTO workspaces(id) VALUES (?)",(wid,))

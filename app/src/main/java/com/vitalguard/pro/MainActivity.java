@@ -24,11 +24,12 @@ public class MainActivity extends Activity {
  private SpeechRecognizer recognizer;
  private TextToSpeech tts;
  private boolean ttsReady=false;
+ private static long lastRendererRecovery=0;
  private int pendingSpeech=-1, currentSpeech=-1;
  private String pendingFileName;
  private byte[] pendingFile;
  private static final String LOCAL="https://appassets.androidplatform.net/index.html";
- private static final String HOSTED="https://vitalguard.wasmer.app/?edition=8.3.0";
+ private static final String HOSTED="https://vitalguard.wasmer.app/?edition=8.4.0";
  @Override public void onCreate(Bundle saved){
   super.onCreate(saved);
   LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(0xff171126);
@@ -43,6 +44,15 @@ public class MainActivity extends Activity {
     if(LOCAL.equals(req.getUrl().toString())){try{return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));}catch(IOException e){return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream("Missing local asset".getBytes()));}}
     return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
    }
+   @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){
+    stopRecognition();if(tts!=null)tts.stop();
+    if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);
+    v.destroy();web=null;
+    long now=android.os.SystemClock.elapsedRealtime();
+    if(lastRendererRecovery==0||now-lastRendererRecovery>60000){lastRendererRecovery=now;recreate();}
+    else{new android.app.AlertDialog.Builder(MainActivity.this).setTitle("Offline simulator interrupted").setMessage("Reopen VitalGuard to retry. Last saved fictional records are retained where storage was available.").setPositiveButton("Close",(d,w)->finish()).setCancelable(false).show();}
+    return true;
+   }
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){Uri u=r.getUrl();return !("https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&"/index.html".equals(u.getPath()));}
   });
   web.addJavascriptInterface(new Bridge(),"VitalNative");
@@ -50,7 +60,7 @@ public class MainActivity extends Activity {
   showOffline();
  }
  private void openHosted(String url){stopRecognition();if(tts!=null)tts.stop();try{Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(url));intent.addCategory(Intent.CATEGORY_BROWSABLE);startActivity(intent);}catch(android.content.ActivityNotFoundException e){new android.app.AlertDialog.Builder(this).setTitle("Open hosted website").setMessage("Open this address in a web browser: "+url).setPositiveButton("OK",null).show();}}
- private void showOffline(){stopRecognition();if(tts!=null)tts.stop();web.loadUrl(LOCAL);}
+ private void showOffline(){stopRecognition();if(tts!=null)tts.stop();if(web!=null)web.loadUrl(LOCAL);}
  private void js(String code){runOnUiThread(()->{if(web!=null)web.evaluateJavascript(code,null);});}
  private void send(String type,String id,String event,String payload){js("window.VitalNativeEvent&&window.VitalNativeEvent("+JSONObject.quote(type)+","+JSONObject.quote(id)+","+JSONObject.quote(event)+","+JSONObject.quote(payload)+")");}
  private void stopRecognition(){currentSpeech=-1;pendingSpeech=-1;if(recognizer!=null){recognizer.cancel();recognizer.destroy();recognizer=null;}}
@@ -70,6 +80,7 @@ public class MainActivity extends Activity {
   @JavascriptInterface public void saveCsv(String name,String data){runOnUiThread(()->{try{if(data.length()>4000000)return;pendingFile=android.util.Base64.decode(data,android.util.Base64.DEFAULT);pendingFileName=name.replaceAll("[^a-zA-Z0-9._-]","_");Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.setType("text/csv");i.addCategory(Intent.CATEGORY_OPENABLE);i.putExtra(Intent.EXTRA_TITLE,pendingFileName);startActivityForResult(i,102);}catch(Exception e){Toast.makeText(MainActivity.this,"Export unavailable",Toast.LENGTH_SHORT).show();}});}
  }
  @Override protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==102){if(c==RESULT_OK&&d!=null&&pendingFile!=null){try(OutputStream out=getContentResolver().openOutputStream(d.getData())){out.write(pendingFile);Toast.makeText(this,"Report saved",Toast.LENGTH_SHORT).show();}catch(Exception e){Toast.makeText(this,"Could not save report",Toast.LENGTH_SHORT).show();}}pendingFile=null;}}
- @Override protected void onPause(){super.onPause();stopRecognition();if(tts!=null)tts.stop();js("document.getElementById('voiceStop')?.click()");}
+ @Override protected void onPause(){super.onPause();stopRecognition();if(tts!=null)tts.stop();js("document.getElementById('voiceStop')?.click()");if(web!=null)web.onPause();}
+ @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
  @Override protected void onDestroy(){stopRecognition();if(tts!=null)tts.shutdown();if(web!=null){web.destroy();web=null;}super.onDestroy();}
 }
