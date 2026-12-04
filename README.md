@@ -64,6 +64,7 @@ Actual local 7.3.0 browser captures using fictional patients and synthetic test 
 | **Connected ICU** | Shared synthetic state over WebSocket or one-second HTTP polling | [/live](https://vitalguard.wasmer.app/live) |
 | **Hospital training portal** | Role-based staff access, audit trail, care activities | [/hospital](https://vitalguard.wasmer.app/hospital) |
 | **External signal lab** | Numeric test readings, sample timestamps, sequence, history and stale indicators | [/telemetry](https://vitalguard.wasmer.app/telemetry) |
+| **Judge Demo Mode** | Guided live scenario, explainable score contributors, care snapshot and downloadable synthetic handover brief | [/judge-demo](https://vitalguard.wasmer.app/judge-demo) |
 | **Vita assistant** | Contextual text and voice replies about fictional patients and care tasks | In the app and connected interfaces |
 
 **Deployment check:** [View server version](https://vitalguard.wasmer.app/api/version). The expected version is 8.3.0. Hosted deployment remains separate from GitHub builds; the link may still serve an older version until the new ZIP is successfully deployed.
@@ -138,7 +139,7 @@ python -m pip install -r server/requirements.txt
 python -m uvicorn server.app:app --host 127.0.0.1 --port 8080 --workers 1
 ```
 
-Open http://127.0.0.1:8080 for the simulator, /live for connected training, /hospital for the staff portal, and /telemetry for the external signal lab.
+Open http://127.0.0.1:8080 for the simulator, /judge-demo for the guided presenter walkthrough, /live for connected training, /hospital for the staff portal, and /telemetry for the external signal lab.
 
 ### Deployment
 

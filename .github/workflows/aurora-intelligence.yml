@@ -97,6 +97,7 @@ jobs:
       - run: python server/tests/browser_connected.py
       - run: python server/tests/browser_hospital.py
       - run: python server/tests/browser_bench_gateway.py
+      - run: python server/tests/browser_judge_demo.py
   deploy-package:
     runs-on: ubuntu-24.04
     needs: [trend-engine, live-backend, browser-preview, research-benchmark, android-preview]

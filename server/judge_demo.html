@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193a2c">
+<meta name="description" content="A guided, interactive demonstration of VitalGuard Pro's synthetic ICU simulation and explainable signal workflow.">
+<title>VitalGuard Pro · Judge Demo Mode</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5ed;--surface:#fff;--surface2:#e8edde;--line:#cbd5c6;--ink:#172b23;--muted:#526858;--forest:#193a2c;--forest2:#315540;--accent:#d9f36b;--green:#216a3b;--amber:#855100;--red:#a9253b;--shadow:0 22px 70px #193a2c16}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:10px 15px;font-weight:700;transition:transform .18s,border .18s,box-shadow .18s}button:hover{transform:translateY(-1px);border-color:#78936f;box-shadow:0 8px 22px #193a2c13}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #245d3c;outline-offset:3px}button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}.primary{background:var(--accent);border-color:#b8d34e;color:#172b23}.dark-button{background:#274936;border-color:#52745d;color:#f5f5ed}.shell{max-width:1440px;margin:auto;padding:0 28px 48px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--forest);display:grid;place-items:center;color:var(--accent);font-size:22px}.brand strong{display:block;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px}.toplinks{display:flex;align-items:center;gap:16px}.toplinks a{font-size:12px;font-weight:750;color:var(--forest);text-decoration:none}.statusbar{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:750}.dot{width:8px;height:8px;border-radius:50%;background:#9ca99d}.statusbar.connected .dot{background:#2c984c;box-shadow:0 0 0 4px #2c984c18}.hero{position:relative;overflow:hidden;margin:28px 0 22px;padding:clamp(25px,4vw,48px);border-radius:28px;background:radial-gradient(circle at 85% 10%,#52795a 0,transparent 33%),linear-gradient(125deg,#193a2c,#294c38 60%,#3c6245);color:#f5f5ed;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);gap:28px;align-items:center}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid #d9f36b2c;right:-100px;top:-175px;box-shadow:0 0 0 32px #d9f36b0b,0 0 0 70px #d9f36b08;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:var(--accent);text-transform:uppercase}.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.01;letter-spacing:-2.7px;margin:13px 0 14px;max-width:760px}.hero h1 span{color:var(--accent)}.hero p{max-width:670px;color:#d7e4d5;margin:0 0 24px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-art{position:relative;min-height:210px;display:grid;place-items:center}.orb{width:190px;height:190px;border-radius:50%;border:1px solid #d9f36b50;display:grid;place-items:center;box-shadow:0 0 0 22px #d9f36b0c,0 0 0 48px #d9f36b09,0 0 55px #d9f36b1b;animation:glow 4s ease-in-out infinite}.orb-inner{height:112px;width:112px;border-radius:30px;background:#d9f36b17;border:1px solid #d9f36b70;display:grid;place-items:center;color:var(--accent);font-size:49px;transform:rotate(-8deg)}.orb-inner span{transform:rotate(8deg)}.orbit-label{position:absolute;bottom:0;color:#dce8d7;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}@keyframes glow{50%{box-shadow:0 0 0 29px #d9f36b10,0 0 0 58px #d9f36b07,0 0 75px #d9f36b25}}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 7px 25px #193a2c08}.metric-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:750}.metric-label span:last-child{font-size:18px;color:var(--green)}.metric strong{display:block;font-size:30px;letter-spacing:-1px;margin:5px 0 0;font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:10px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 13px}.section-title h2{font-size:20px;letter-spacing:-.6px;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:4px 0 0}.grid-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:16px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 8px 28px #193a2c08;min-width:0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card-head h3{font-size:14px;margin:0}.card-head small{color:var(--muted);font-size:10px}.select{border:1px solid var(--line);border-radius:10px;padding:8px 30px 8px 10px;background:#f5f5ed;color:var(--ink);font-weight:700;max-width:100%}.patient-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.patient-name{font-size:20px;font-weight:850;letter-spacing:-.5px}.patient-meta{color:var(--muted);font-size:11px}.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;background:var(--surface2);color:var(--forest);font-size:10px;text-transform:uppercase;font-weight:850;letter-spacing:.5px}.pill.stable{background:#e3f1e3;color:#216a3b}.pill.watch{background:#fff0d6;color:#855100}.pill.critical{background:#fde4e4;color:#a9253b}.vitals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}.vital{padding:10px 8px;border-radius:12px;background:var(--surface2);min-width:0}.vital label{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.5px}.vital strong{display:block;font-size:19px;letter-spacing:-.5px;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}.vital small{font-size:9px;color:var(--muted)}.risk-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 7px}.risk-row b{font-size:12px}.risk-row span{font-size:12px;font-weight:850}.risk-track{height:9px;border-radius:20px;background:#e7ecdf;overflow:hidden}.risk-fill{height:100%;width:5%;border-radius:20px;background:var(--green);transition:width .45s,background .45s}.chart{width:100%;height:180px;display:block;margin-top:9px;background:linear-gradient(180deg,#f8faef,#fff);border:1px solid #e2e9db;border-radius:13px}.chart-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:5px}.reasons{display:grid;gap:7px;margin:13px 0 0;padding:0;list-style:none}.reasons li{display:flex;gap:9px;align-items:flex-start;background:#f7f8f1;border:1px solid #e3e8dc;border-radius:10px;padding:9px 10px;font-size:11px}.reason-icon{color:var(--forest);font-weight:900}.empty{color:var(--muted);font-size:11px;padding:12px 0}.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scenario-grid button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;font-size:11px}.scenario-grid button span{font-size:15px}.scenario-grid button.selected{border-color:#73934a;background:#eef4e3}.notice{margin-top:13px;padding:11px 12px;border-radius:11px;background:#f1f5e8;color:#435b43;font-size:10px}.care-list{display:grid;gap:7px}.care-item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #edf0e9}.care-item:last-child{border-bottom:0}.care-item b{display:block;font-size:11px}.care-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.task-state{font-size:9px;text-transform:uppercase;font-weight:850;color:var(--green);white-space:nowrap}.task-state.overdue,.task-state.due{color:var(--amber)}.story{display:grid;gap:8px}.story-step{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.step-number{height:27px;width:27px;border-radius:9px;background:var(--surface2);display:grid;place-items:center;font-weight:900;font-size:11px;color:var(--forest)}.story-step b{font-size:11px;display:block}.story-step small{color:var(--muted);font-size:9px}.story-step .step-state{font-size:9px;text-transform:uppercase;color:var(--muted);font-weight:850}.story-step.active{border-color:#8aa65b;background:#f3f7e9}.story-step.done .step-number{background:#dff0d7;color:#236439}.workspace-note{border-radius:12px;background:#f4f6ed;padding:12px;color:var(--muted);font-size:10px;margin-top:12px}.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.evidence{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}.evidence span{font-size:20px}.evidence b{display:block;font-size:12px;margin:7px 0 4px}.evidence p{font-size:10px;color:var(--muted);margin:0}.footer{margin-top:30px;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px}.footer strong{color:var(--forest)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#193a2c;color:#f5f5ed;border-radius:12px;padding:11px 15px;font-size:11px;font-weight:750;box-shadow:var(--shadow);transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:900px){.grid-main{grid-template-columns:1fr}.hero{grid-template-columns:1fr .45fr}.evidence-grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.shell{padding:0 14px 30px}.topbar{height:64px}.toplinks a:not(.home){display:none}.hero{grid-template-columns:1fr;padding:25px;border-radius:21px}.hero-art{display:none}.hero h1{font-size:42px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:13px}.metric strong{font-size:25px}.vitals{grid-template-columns:repeat(3,minmax(0,1fr))}.section-title{align-items:start;flex-direction:column}.evidence-grid{grid-template-columns:1fr}.card{padding:14px}.patient-name{font-size:17px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="/"><span class="brandmark">✦</span><span><strong>VitalGuard Pro</strong><small>GM UNIVERSITY · JUDGE SHOWCASE</small></span></a>
+  <div class="toplinks"><span class="statusbar" id="connection"><i class="dot"></i><span id="connectionText">Demo not started</span></span><a class="home" href="/">MAIN DASHBOARD ↗</a></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">PRESENTER MODE · 8.3.0 PREVIEW</div><h1>From signal to <span>understanding.</span></h1><p>A guided, interactive walkthrough of the VitalGuard Pro simulation: observe a baseline, introduce a synthetic change, inspect the explanation and restore the scenario.</p><div class="hero-actions"><button class="primary" id="startDemo">▶ Start live showcase</button><button class="dark-button" id="resetDemo" disabled>↻ Reset showcase</button><button id="exportReport" disabled>↓ Export judge brief</button></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="orb"><div class="orb-inner"><span>⌁</span></div></div><div class="orbit-label">LIVE SYNTHETIC SIGNALS</div></div>
+</section>
+<section class="metrics" aria-label="Live showcase summary">
+  <article class="metric"><div class="metric-label"><span>VIRTUAL BEDS</span><span>▦</span></div><strong id="bedCount">—</strong><small>Independent demo patients</small></article>
+  <article class="metric"><div class="metric-label"><span>ACTIVE ALERTS</span><span>⌁</span></div><strong id="alertCount">—</strong><small>Open simulation episodes</small></article>
+  <article class="metric"><div class="metric-label"><span>HIGHEST DEMO RISK</span><span>◈</span></div><strong id="highestRisk">—</strong><small>Heuristic score · not clinical</small></article>
+  <article class="metric"><div class="metric-label"><span>SIMULATION TICK</span><span>◷</span></div><strong id="tickCount">—</strong><small>Accelerated presenter clock</small></article>
+</section>
+<div class="section-title"><div><h2>01 / Live patient workspace</h2><p>Choose a virtual bed and watch its synthetic signals update.</p></div><span class="pill">SIMULATION · NOT A MEDICAL DEVICE</span></div>
+<section class="grid-main">
+  <article class="card">
+    <div class="card-head"><h3>Virtual patient monitor</h3><select class="select" id="bedSelect" aria-label="Select virtual bed" disabled><option value="4">Bed 04</option></select></div>
+    <div class="patient-head"><div><div class="patient-name" id="patientName">Start the showcase to load the virtual ward</div><div class="patient-meta" id="patientMeta">12 fictional beds · isolated presenter workspace</div></div><span class="pill" id="statusPill">WAITING</span></div>
+    <div class="vitals">
+      <div class="vital"><label>Heart rate</label><strong id="hrValue">—</strong><small>bpm · synthetic</small></div>
+      <div class="vital"><label>SpO₂</label><strong id="spoValue">—</strong><small>% · synthetic</small></div>
+      <div class="vital"><label>Blood pressure</label><strong id="bpValue">—</strong><small>mmHg · synthetic</small></div>
+      <div class="vital"><label>Temperature</label><strong id="tempValue">—</strong><small>°C · synthetic</small></div>
+      <div class="vital"><label>Respiration</label><strong id="rrValue">—</strong><small>/min · synthetic</small></div>
+    </div>
+    <div class="risk-row"><b>VG-TREND-1 demonstration score</b><span id="riskNumber">— / 100</span></div><div class="risk-track"><div class="risk-fill" id="riskFill"></div></div>
+    <svg class="chart" id="signalChart" viewBox="0 0 720 180" role="img" aria-label="Synthetic heart rate history chart"><g stroke="#e4eadf" stroke-width="1"><path d="M20 35H700M20 75H700M20 115H700M20 155H700"/></g><text x="28" y="20" font-size="10" fill="#526858">HEART RATE · RECENT SIMULATION TICKS</text><text x="350" y="100" text-anchor="middle" font-size="12" fill="#7b8b78">Start the showcase to begin the signal timeline</text></svg>
+    <div class="chart-caption"><span>Recent synthetic heart-rate readings</span><span id="chartRange">Awaiting data</span></div>
+    <h3 style="font-size:12px;margin:17px 0 7px">Why did the demo score change?</h3><ul class="reasons" id="reasons"><li class="empty">Start the showcase, then trigger a scenario to see the recorded explanation.</li></ul>
+    <div class="notice">VG-TREND-1 is an educational observation heuristic. It is not NEWS2, a trained clinical model, a diagnosis or a prediction of patient outcomes.</div>
+  </article>
+  <div style="display:grid;gap:16px">
+    <article class="card"><div class="card-head"><h3>02 / Scenario control</h3><small>Choose a demo state</small></div><div class="scenario-grid"><button id="baselineScenario" disabled>Baseline <span>○</span></button><button id="deteriorationScenario" disabled>Rising signal <span>↗</span></button><button id="criticalScenario" class="selected" disabled>Critical simulation <span>⚡</span></button><button id="recoverScenario" disabled>Recovery <span>↘</span></button></div><p class="notice">Presenter tip: select “Critical simulation” to show a fast signal change, then inspect the contributing factors and choose “Recovery”.</p></article>
+    <article class="card"><div class="card-head"><h3>03 / Care planner snapshot</h3><small id="careClock">Demo schedule</small></div><div class="care-list" id="careList"><p class="empty">The selected virtual patient's fictional schedule will appear here.</p></div><p class="notice">The timetable is a training workflow only. It does not contain real medication instructions or clinical care recommendations.</p></article>
+    <article class="card"><div class="card-head"><h3>04 / Guided judge story</h3><small id="storyProgress">0 / 5 completed</small></div><div class="story" id="story">
+      <div class="story-step active" data-step="0"><span class="step-number">1</span><span><b>Start a private workspace</b><small>Generate an isolated demo session</small></span><span class="step-state">NEXT</span></div>
+      <div class="story-step" data-step="1"><span class="step-number">2</span><span><b>Introduce a synthetic signal change</b><small>Show the dashboard respond</small></span><span class="step-state">WAIT</span></div>
+      <div class="story-step" data-step="2"><span class="step-number">3</span><span><b>Inspect the explanation</b><small>Review the score contributors</small></span><span class="step-state">WAIT</span></div>
+      <div class="story-step" data-step="3"><span class="step-number">4</span><span><b>Restore the baseline</b><small>Demonstrate scenario recovery</small></span><span class="step-state">WAIT</span></div>
+      <div class="story-step" data-step="4"><span class="step-number">5</span><span><b>Export the judge brief</b><small>Download the synthetic handover evidence</small></span><span class="step-state">WAIT</span></div>
+    </div></article>
+  </div>
+</section>
+<div class="section-title"><div><h2>05 / What the judges can verify</h2><p>Each item below maps to a real project module or repository implementation.</p></div></div>
+<section class="evidence-grid">
+  <article class="evidence"><span>◉</span><b>Live simulation</b><p>The shared workspace API generates fictional beds, readings, alerts, events and timeline snapshots.</p></article>
+  <article class="evidence"><span>⌁</span><b>Explainable scoring</b><p>VG-TREND-1 returns a demonstration score, status and contributing observation reasons.</p></article>
+  <article class="evidence"><span>▤</span><b>Care workflow</b><p>Fictional one-time activities move through upcoming, due, overdue and completed states.</p></article>
+  <article class="evidence"><span>⇄</span><b>Connected architecture</b><p>FastAPI supports a shared workspace through WebSocket streaming and HTTP polling.</p></article>
+  <article class="evidence"><span>◌</span><b>Separate telemetry lab</b><p>External numeric test signals use their own read/write credentials and isolated history.</p></article>
+  <article class="evidence"><span>◇</span><b>Research is separate</b><p>Experimental ML benchmarks are not used as the live ICU risk engine.</p></article>
+</section>
+<div class="workspace-note"><b>Data boundary:</b> This page creates a random workspace key in the current browser session and keeps it in memory. The key is not shown, saved to local storage or included in the exported judge brief. Only fictional simulation data is used.</div>
+<footer class="footer"><span><strong>VitalGuard Pro · Judge Demo Mode</strong> · GM University</span><span>Educational simulation only · Not clinically validated · No real patient data</span><a href="/" style="color:#245d3c;font-weight:800;text-decoration:none">Back to main dashboard ↑</a></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const state={key:null,data:null,timer:null,busy:false,started:false,selected:4,stage:0};
+const base='/api/v1/live';
+function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function newKey(){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
+function notify(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),2600);}
+async function request(path,method,body){
+  const headers={Authorization:'Bearer '+state.key};
+  if(body!==undefined)headers['Content-Type']='application/json';
+  const response=await fetch(base+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
+  if(!response.ok){let detail='HTTP '+response.status;try{detail=(await response.json()).detail||detail;}catch(e){}throw new Error(detail);}
+  return response.json();
+}
+function setConnection(message,ok){$('connectionText').textContent=message;$('connection').classList.toggle('connected',!!ok);}
+function selectedBed(){if(!state.data)return null;return state.data.beds.find(p=>p.id===state.selected)||state.data.beds[0]||null;}
+function markStory(stage){
+  state.stage=Math.max(state.stage,stage);
+  const steps=document.querySelectorAll('.story-step');let done=0;
+  steps.forEach((node,index)=>{node.classList.toggle('done',index<state.stage);node.classList.toggle('active',index===state.stage);node.querySelector('.step-state').textContent=index<state.stage?'DONE':index===state.stage?'NEXT':'WAIT';if(index<state.stage)done++;});
+  $('storyProgress').textContent=done+' / 5 completed';
+}
+function drawChart(p){
+  const values=(p.history||[]).map(x=>Number(x.hr)).filter(Number.isFinite),svg=$('signalChart');
+  if(values.length<2){svg.innerHTML='<g stroke="#e4eadf" stroke-width="1"><path d="M20 35H700M20 75H700M20 115H700M20 155H700"/></g><text x="28" y="20" font-size="10" fill="#526858">HEART RATE · RECENT SIMULATION TICKS</text><text x="350" y="100" text-anchor="middle" font-size="12" fill="#7b8b78">Collecting synthetic history…</text>';$('chartRange').textContent='Collecting data';return;}
+  const lo=Math.min.apply(null,values)-5,hi=Math.max.apply(null,values)+5,span=Math.max(10,hi-lo);
+  const points=values.map((v,i)=>(30+i*660/(values.length-1)).toFixed(1)+','+(145-(v-lo)/span*105).toFixed(1)).join(' ');
+  const lastY=(145-(values[values.length-1]-lo)/span*105).toFixed(1);
+  svg.innerHTML='<g stroke="#e4eadf" stroke-width="1"><path d="M20 35H700M20 75H700M20 115H700M20 155H700"/></g><text x="28" y="20" font-size="10" fill="#526858">HEART RATE · RECENT SIMULATION TICKS</text><polyline points="'+points+'" fill="none" stroke="#245d3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="690" cy="'+lastY+'" r="5" fill="#d9f36b" stroke="#245d3c" stroke-width="2"/>';
+  $('chartRange').textContent=values.length+' recent samples · '+Math.round(Math.min.apply(null,values))+'–'+Math.round(Math.max.apply(null,values))+' bpm';
+}
+function renderCare(p){
+  $('careClock').textContent=state.data.care_clock||'Demo schedule';
+  const tasks=(p.care||[]).slice().sort((a,b)=>a.due-b.due).slice(0,5);
+  $('careList').innerHTML=tasks.length?tasks.map(t=>'<div class="care-item"><div><b>'+escapeHtml(t.label)+'</b><small>'+escapeHtml(t.due_time||'Scheduled demo activity')+'</small></div><span class="task-state '+escapeHtml(t.state)+'">'+escapeHtml(t.state)+'</span></div>').join(''):'<p class="empty">No recorded care activities.</p>';
+}
+function render(){
+  if(!state.data)return;
+  const d=state.data,beds=d.beds||[],p=selectedBed();
+  $('bedCount').textContent=beds.length;$('alertCount').textContent=(d.alerts||[]).filter(a=>!a.resolved).length;
+  const max=beds.reduce((a,b)=>!a||b.risk>a.risk?b:a,null);
+  $('highestRisk').textContent=max?Math.round(max.risk)+'/100':'—';$('tickCount').textContent=d.tick;
+  $('bedSelect').disabled=false;$('bedSelect').innerHTML=beds.map(b=>'<option value="'+b.id+'">Bed '+String(b.id).padStart(2,'0')+'</option>').join('');$('bedSelect').value=String(state.selected);
+  if(!p)return;
+  $('patientName').textContent=p.name+' · Bed '+String(p.id).padStart(2,'0');$('patientMeta').textContent='Age '+p.age+' · '+(p.ward||'Virtual ward')+' · '+(p.condition||'Fictional record');
+  $('statusPill').textContent=String(p.status||'stable').toUpperCase();$('statusPill').className='pill '+String(p.status||'stable');$('statusPill').setAttribute('data-state',p.status||'stable');
+  $('hrValue').textContent=p.hr;$('spoValue').textContent=p.spo;$('bpValue').textContent=p.sys+'/'+p.dia;$('tempValue').textContent=p.temp;$('rrValue').textContent=p.rr;
+  $('riskNumber').textContent=Math.round(p.risk)+'/100';$('riskFill').style.width=Math.max(3,Math.min(100,p.risk))+'%';$('riskFill').style.background=p.status==='critical'?'var(--red)':p.status==='watch'?'var(--amber)':'var(--green)';
+  $('reasons').innerHTML=(p.reasons&&p.reasons.length)?p.reasons.map(r=>'<li><span class="reason-icon">↗</span><span>'+escapeHtml(r)+'</span></li>').join(''):'<li class="empty">No elevated contributors in the current synthetic observation window.</li>';
+  drawChart(p);renderCare(p);
+  ['baselineScenario','deteriorationScenario','criticalScenario','recoverScenario'].forEach(id=>$(id).disabled=false);
+  $('resetDemo').disabled=false;$('exportReport').disabled=false;
+}
+async function refresh(){
+  if(!state.key||state.busy)return;
+  state.busy=true;
+  try{
+    const d=await request('/state','GET');state.data=d;render();setConnection('Connected · private demo workspace',true);
+    const p=selectedBed();if(p&&p.status==='critical')markStory(2);else if(p&&p.status==='watch')markStory(1);
+  }catch(error){setConnection('Connection issue · '+error.message,false);}
+  finally{state.busy=false;}
+}
+async function startDemo(){
+  if(state.started){await refresh();return;}
+  $('startDemo').disabled=true;setConnection('Creating private workspace…',false);
+  try{
+    state.key=newKey();state.data=await request('/join','POST');state.started=true;
+    await request('/action','POST',{action:'speed',value:4});await refresh();
+    $('startDemo').textContent='✓ Showcase running';$('startDemo').disabled=true;
+    state.timer=setInterval(refresh,1000);markStory(1);notify('Private synthetic workspace ready.');
+  }catch(error){state.key=null;state.data=null;state.started=false;$('startDemo').disabled=false;setConnection('Unable to start · '+error.message,false);}
+}
+async function runScenario(value){
+  if(!state.started)await startDemo();if(!state.started)return;
+  const label=value==='critical'?'Critical simulation':value==='deterioration'?'Rising signal':value==='recovery'?'Recovery':'Baseline';
+  try{
+    await request('/action','POST',{action:'scenario',bed:state.selected,value:value});
+    if(value==='critical'||value==='deterioration')markStory(2);if(value==='recovery')markStory(3);if(value==='normal')markStory(1);
+    await refresh();notify(label+' scenario applied to Bed '+state.selected+'.');
+  }catch(error){notify('Scenario unavailable: '+error.message);}
+}
+async function resetDemo(){
+  if(!state.started)return;
+  try{await request('/action','POST',{action:'reset'});state.stage=0;await refresh();markStory(1);notify('Showcase reset to baseline.');}
+  catch(error){notify('Reset failed: '+error.message);}
+}
+async function exportReport(){
+  if(!state.started)return;
+  try{
+    const handover=await request('/handover','GET');
+    const report={project:'VitalGuard Pro',mode:'Judge Demo Mode',version:'8.3.0-preview',generated_at:new Date().toISOString(),scope:'Fictional educational simulation only; not clinical evidence.',workspace:'Private temporary demo workspace; credential intentionally excluded.',handover:handover};
+    const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='VitalGuard-Pro-Judge-Brief.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    markStory(5);notify('Judge brief exported without the workspace key.');
+  }catch(error){notify('Could not export report: '+error.message);}
+}
+$('startDemo').addEventListener('click',startDemo);$('resetDemo').addEventListener('click',resetDemo);$('exportReport').addEventListener('click',exportReport);
+$('bedSelect').addEventListener('change',()=>{state.selected=Number($('bedSelect').value);render();});
+$('baselineScenario').addEventListener('click',()=>runScenario('normal'));$('deteriorationScenario').addEventListener('click',()=>runScenario('deterioration'));$('criticalScenario').addEventListener('click',()=>runScenario('critical'));$('recoverScenario').addEventListener('click',()=>runScenario('recovery'));
+window.addEventListener('pagehide',()=>{if(state.timer)clearInterval(state.timer);state.key=null;});
+})();
+</script>
+</body>
+</html>
