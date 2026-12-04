@@ -17,7 +17,7 @@ Download the direct ZIP from the release. From Actions, extract the outer artifa
 
 Install: `pip install -r requirements.txt`. Start: `python main.py`. Python 3.12, one worker, host-provided PORT. Preserve existing storage and private environment variables. Keep gateway disabled on a public host unless protected bench access is configured.
 
-Check [API version](https://vitalguard.wasmer.app/api/version) for 8.3.0 and /api/health, /, /live, /hospital, /telemetry, /bench-gateway and /judge-demo. A GitHub release does not deploy Wasmer. See [gateway guide](docs/BENCH_GATEWAY_V8.md).
+Check [API version](https://vitalguard.wasmer.app/api/version) for 8.3.0 and /api/health, /, /live, /hospital, /telemetry, /bench-gateway and /judge-demo. A GitHub release does not deploy Wasmer. The [hosted check](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693) found API 8.3.0 without Judge Demo Mode. Upload the inner showcase ZIP to the existing application, preserve storage and environment variables, then rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). See [gateway guide](docs/BENCH_GATEWAY_V8.md).
 
 ## Previous releases
 

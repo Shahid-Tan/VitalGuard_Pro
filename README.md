@@ -44,17 +44,11 @@ The original ICU simulator, login, hospital training portal, connected ICU, exte
 | Android APK | [Showcase Android APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk) |
 | Website deployment ZIP | [Showcase website ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-8.3.0-Hospital-Web.zip) |
 
-The [Showcase preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview) is published with the Forest & Ivory theme, Judge Demo Mode, APK, website ZIP and checksums. Verified source: `51147bd10a73eb224ef73297075cf04e55cf750f`. All 10 jobs across four workflows passed, including 34 PostgreSQL-enabled backend tests, desktop/mobile Judge Demo scenario and recovery, report export, APK signature verification and extracted ZIP startup across nine routes. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935). Earlier releases are preserved. Hosted Wasmer deployment and physical-device acceptance remain unverified. Existing screenshots below show the historical 7.3.0 interface.
+The [Showcase preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview) is published with the Forest & Ivory theme, Judge Demo Mode, APK, website ZIP and checksums. Verified source: `51147bd10a73eb224ef73297075cf04e55cf750f`. All 10 jobs across four workflows passed, including 34 PostgreSQL-enabled backend tests, desktop/mobile Judge Demo scenario and recovery, report export, APK signature verification and extracted ZIP startup across nine routes. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935). Earlier releases are preserved. Hosted Wasmer deployment and physical-device acceptance remain unverified. The gallery below is refreshed from the current source by the screenshot workflow.
 
 
 <!-- SCREENSHOT_GALLERY_START -->
-Actual local 7.3.0 browser captures using fictional patients and synthetic test signals. These do not establish a live hospital connection or public deployment.
-
-| ICU Command Center | Patient care planner |
-| --- | --- |
-| ![ICU command center](docs/screenshots/command-center.png) | ![Patient care planner](docs/screenshots/care-planner.png) |
-| **Connected ICU workspace** | **External test telemetry** |
-| ![Connected ICU](docs/screenshots/connected-icu.png) | ![External test telemetry](docs/screenshots/external-telemetry.png) |
+Current 8.3.0 gallery capture is in progress; historical screenshots remain in `docs/screenshots/`. [Screenshot capture workflow](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/readme-screenshots.yml).
 <!-- SCREENSHOT_GALLERY_END -->
 
 | Interface | Functionality | Hosted link |
@@ -67,7 +61,7 @@ Actual local 7.3.0 browser captures using fictional patients and synthetic test 
 | **Judge Demo Mode** | Guided live scenario, explainable score contributors, care snapshot and downloadable synthetic handover brief | [/judge-demo](https://vitalguard.wasmer.app/judge-demo) |
 | **Vita assistant** | Contextual text and voice replies about fictional patients and care tasks | In the app and connected interfaces |
 
-**Deployment check:** [View server version](https://vitalguard.wasmer.app/api/version). The expected version is 8.3.0. Hosted deployment remains separate from GitHub builds; the link may still serve an older version until the new ZIP is successfully deployed.
+**Hosted acceptance:** [Public API version](https://vitalguard.wasmer.app/api/version) returned 8.3.0 but did not advertise `judge_demo_mode` in [hosted check 47265565693](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693). Wasmer is serving an earlier package. Redeploy the published showcase ZIP and rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). GitHub release publication does not deploy Wasmer.
 
 ## Feature matrix
 
@@ -181,10 +175,9 @@ PRIVACY.md            Data handling and intended-use boundaries
 
 ## Verification & release status
 
-- [7.3.0 Android release build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47106068287): compilation, signature, package metadata and checksum verified; release published.
-- [Aurora regression checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351564): 22 backend tests passed, including telemetry validation and stale readings; Android, research and browser jobs passed.
-- [Cross-platform checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47102351272): passed.
-- Physical phone, actual sensor connection and public 8.3.0 deployment remain unverified.
+- [Showcase release](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview): verified APK, website ZIP and SHA-256 checksums.
+- [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935): 10 jobs passed on release source `51147bd10a73eb224ef73297075cf04e55cf750f`.
+- [Hosted check](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693): failed because live API lacks Judge Demo Mode. Redeployment required; physical phone and real sensor integration remain unverified.
 
 ## Team & project history
 

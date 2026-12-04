@@ -8,7 +8,7 @@ Latest verified showcase release source: `51147bd10a73eb224ef73297075cf04e55cf75
 
 ### Open verification and engineering priorities
 
-- Verify actual hosted version, /live and /hospital on Wasmer; owner must configure private setup token, HTTPS and protected persistent storage.
+- Wasmer public API returned 8.3.0 without `judge_demo_mode` in [hosted check](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693). Deploy the verified showcase ZIP, preserve storage and private settings, then verify theme, /judge-demo, /live and /hospital. Do not mark hosted acceptance complete until checked.
 - Verify physical Android installation, microphone, audio, interruption and offline reload on the intended device. CI speech tests use test doubles.
 - Verify optional local Ollama inference on a configured server. The default assistant remains grounded, not a fully general model.
 - Preserve clinical-use restrictions. Production identity hardening, backup/restore, external model validation, real device integration and clinical assessment are not completed.

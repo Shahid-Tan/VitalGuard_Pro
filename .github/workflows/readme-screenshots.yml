@@ -1,6 +1,9 @@
 name: Capture README interface screenshots
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/capture_readme.py', '.github/workflows/readme-screenshots.yml']
 permissions:
   contents: read
 concurrency:
@@ -12,6 +15,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -20,6 +25,34 @@ jobs:
       - run: python tools/capture_readme.py
       - uses: actions/upload-artifact@v4
         with:
-          name: VitalGuard-7.3.0-Interface-Screenshots
-          path: docs/screenshots/*.png
+          name: VitalGuard-8.3.0-Showcase-Screenshots
+          path: |
+            docs/screenshots/showcase/*.png
+            README.md
           if-no-files-found: error
+  publish-gallery:
+    needs: capture
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: VitalGuard-8.3.0-Showcase-Screenshots
+          path: .
+      - name: Publish verified screenshots and gallery
+        run: |
+          set -euo pipefail
+          for name in login command-center care-planner connected-icu hospital external-telemetry bench-gateway judge-demo; do
+            test -s "docs/screenshots/showcase/$name.png"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/screenshots/showcase/*.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh README with actual 8.3.0 showcase browser screenshots"
+          git push origin HEAD:main
