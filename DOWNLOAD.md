@@ -1,5 +1,9 @@
 # Download VitalGuard Pro
 
+## Final showcase release synchronization
+
+The new `v8.3.0-final-showcase-preview` prerelease is configured for publication after expanded checks. Confirm it appears under [Releases](https://github.com/Shahid-Tan/VitalGuard_Pro/releases) before downloading. The public downloads below remain the earlier showcase without the later quality lab and record tracker. [Final acceptance checklist](docs/FINAL_ACCEPTANCE.md).
+
 ## 8.3.0 Forest & Ivory Showcase preview — published
 
 - [Public release](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview)
@@ -17,7 +21,7 @@ Download the direct ZIP from the release. From Actions, extract the outer artifa
 
 Install: `pip install -r requirements.txt`. Start: `python main.py`. Python 3.12, one worker, host-provided PORT. Preserve existing storage and private environment variables. Keep gateway disabled on a public host unless protected bench access is configured.
 
-Check [API version](https://vitalguard.wasmer.app/api/version) for 8.3.0 and /api/health, /, /live, /hospital, /telemetry, /bench-gateway and /judge-demo. A GitHub release does not deploy Wasmer. The [hosted check](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693) found API 8.3.0 without Judge Demo Mode. Upload the inner showcase ZIP to the existing application, preserve storage and environment variables, then rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). See [gateway guide](docs/BENCH_GATEWAY_V8.md).
+Check [API version](https://vitalguard.wasmer.app/api/version) for 8.3.0 and /api/health, /, /live, /hospital, /telemetry, /bench-gateway /judge-demo and /quality-lab. A GitHub release does not deploy Wasmer. The [hosted check](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693) found API 8.3.0 without Judge Demo Mode. Upload the inner final verified ZIP to the existing application, preserve storage and environment variables, then rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). See [gateway guide](docs/BENCH_GATEWAY_V8.md).
 
 ## Previous releases
 

@@ -44,7 +44,7 @@ The original ICU simulator, login, hospital training portal, connected ICU, exte
 | Android APK | [Showcase Android APK](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-Pro-8.3.0-Preview.apk) |
 | Website deployment ZIP | [Showcase website ZIP](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/download/v8.3.0-showcase-preview/VitalGuard-8.3.0-Hospital-Web.zip) |
 
-The [Showcase preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview) is published with the Forest & Ivory theme, Judge Demo Mode, APK, website ZIP and checksums. Verified source: `51147bd10a73eb224ef73297075cf04e55cf750f`. All 10 jobs across four workflows passed, including 34 PostgreSQL-enabled backend tests, desktop/mobile Judge Demo scenario and recovery, report export, APK signature verification and extracted ZIP startup across nine routes. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935). Earlier releases are preserved. Hosted Wasmer deployment and physical-device acceptance remain unverified. The gallery below is refreshed from the current source by the screenshot workflow.
+The [Showcase preview](https://github.com/Shahid-Tan/VitalGuard_Pro/releases/tag/v8.3.0-showcase-preview) is published with the Forest & Ivory theme, Judge Demo Mode, APK, website ZIP and checksums. Verified source: `51147bd10a73eb224ef73297075cf04e55cf750f`. All 10 jobs across four workflows passed, including 34 PostgreSQL-enabled backend tests, desktop/mobile Judge Demo scenario and recovery, report export, APK signature verification and extracted ZIP startup across nine routes. [Aurora](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797275) · [Cross-platform](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797303) · [APK](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264797238) · [Release verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47264991935). Earlier releases are preserved. Hosted Wasmer deployment and physical-device acceptance remain unverified. The gallery is refreshed from source; final quality lab and record tracker captures are being added.
 
 
 <!-- SCREENSHOT_GALLERY_START -->
@@ -73,7 +73,7 @@ Actual local 8.3.0 Forest & Ivory Showcase browser captures using isolated ficti
 | **Signal Integrity &amp; Data Quality Lab** | Completeness, freshness, cadence, duplicates, flatlines and input-sanity scenarios with downloadable reports | [/quality-lab](https://vitalguard.wasmer.app/quality-lab) · [Research notes](docs/SIGNAL_QUALITY_LAB.md) |
 | **Vita assistant** | Contextual text and voice replies about fictional patients and care tasks | In the app and connected interfaces |
 
-**Hosted acceptance:** [Public API version](https://vitalguard.wasmer.app/api/version) returned 8.3.0 but did not advertise `judge_demo_mode` in [hosted check 47265565693](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693). Wasmer is serving an earlier package. Redeploy the published showcase ZIP and rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). GitHub release publication does not deploy Wasmer.
+**Hosted acceptance:** [Public API version](https://vitalguard.wasmer.app/api/version) returned 8.3.0 but did not advertise `judge_demo_mode` in [hosted check 47265565693](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47265565693). Wasmer is serving an earlier package. Deploy the final verified build ZIP and rerun [hosted verification](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/verify-hosted-showcase.yml). GitHub release publication does not deploy Wasmer.
 
 ## Feature matrix
 
@@ -185,6 +185,10 @@ SOURCE_HISTORY.md     Original project commit record
 DOWNLOAD.md           APK and website packages
 PRIVACY.md            Data handling and intended-use boundaries
 ```
+
+## Final release synchronization
+
+Signal Integrity Lab passed [CI](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47268328473). The subsequent synthetic patient-record tracker is integrated in source. The separate `v8.3.0-final-showcase-preview` prerelease is configured to include both additions after all final checks pass. Earlier showcase downloads do not contain these later features. [Final acceptance checklist](docs/FINAL_ACCEPTANCE.md).
 
 ## Verification & release status
 
