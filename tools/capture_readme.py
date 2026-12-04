@@ -92,7 +92,7 @@ with tempfile.TemporaryDirectory() as tmp:
             gateway = base+"/api/v1/bench-gateway"
             headers = {"Authorization":"Bearer "+env["VG_BENCH_WRITE_KEY"]}
             response = page.request.post(gateway+"/devices",headers=headers,
-                data={"device_id":"showcase-bench","adapter":"synthetic_ecg"})
+                data={"device_id":"bench-1","adapter":"synthetic_ecg"})
             assert response.status==201
             page.goto(base+"/bench-gateway")
             page.locator("#key").fill(env["VG_BENCH_READ_KEY"])
@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#device option").wait_for(state="attached")
             now = int(time.time()*1000)
             samples = [round(.15*math.sin(i*.08)+.9*math.exp(-((i%83-25)/3)**2),4) for i in range(250)]
-            response = page.request.post(gateway+"/devices/showcase-bench/ecg",headers=headers,
+            response = page.request.post(gateway+"/devices/bench-1/ecg",headers=headers,
                 data={"sequence":1,"measured_at_ms":now,"samples_mv":samples})
             assert response.status==200
             page.locator("#live").click()
