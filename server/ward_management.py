@@ -139,6 +139,7 @@ def report(w,role,ward=None):
             "attention_factors":attention,
             "handover":{
                 "framework":"I-PASS-inspired structured training summary",
+                "i_pass":{
                 "illness_severity":{
                     "simulator_status":p["status"],"simulator_risk":p["risk"],
                     "qualification":"Training label only; not a clinical severity score."
@@ -159,6 +160,7 @@ def report(w,role,ward=None):
                 "synthesis_by_receiver":{
                     "recorded":False,"status":"not_captured",
                     "note":"Receiver read-back and confirmation must occur through the approved staff handover process; this prototype does not record it."
+                }
                 }
             }
         })

@@ -129,8 +129,8 @@ class HospitalTests(unittest.TestCase):
             self.assertEqual(first["staff_workflow"]["entry_count"],2)
             self.assertEqual(first["staff_workflow"]["event_counts"]["follow_up_required"],1)
             self.assertIsNone(first["staff_workflow"]["open_follow_up"])
-            self.assertEqual(first["handover"]["synthesis_by_receiver"]["status"],"not_captured")
-            self.assertIn("action_list",first["handover"])
+            self.assertEqual(first["handover"]["i_pass"]["synthesis_by_receiver"]["status"],"not_captured")
+            self.assertIn("action_list",first["handover"]["i_pass"])
             self.assertNotIn("record-clinician",str(report))
             self.assertNotIn("Fictional learner",str(report))
 

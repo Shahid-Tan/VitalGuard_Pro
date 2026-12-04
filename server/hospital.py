@@ -354,7 +354,7 @@ def ward_report(request:Request,ward:str|None=None):
                                           if latest_event else None),
                           "recent_events":recent_events,"open_follow_up":open_followup}
                 item["staff_workflow"]=workflow
-                item["handover"]["action_list"]["staff_workflow"]=workflow
+                item["handover"]["i_pass"]["action_list"]["staff_workflow"]=workflow
         report_data["summary"]["staff_workflow"]={
             "total_entries":total_entries,"patients_with_entries":patients_with_entries,
             "open_follow_ups":open_followups,"overdue_follow_ups":overdue_followups}
