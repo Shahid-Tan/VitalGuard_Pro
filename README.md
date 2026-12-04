@@ -6,12 +6,12 @@
 
 **GM University · Android · Web · Python · Explainable intelligence**
 
-[![Android preview](https://img.shields.io/badge/Android-8.3.0%20Preview-6554C0)](DOWNLOAD.md)
+[![Android preview](https://img.shields.io/badge/Android-8.3.0%20Preview-193A2C)](DOWNLOAD.md)
 [![Build checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml/badge.svg)](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/workflows/aurora-intelligence.yml)
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2B8A83)](#website-interface)
 [![Scope](https://img.shields.io/badge/Scope-Educational%20prototype-886C25)](PRIVACY.md)
 
-[**Download Android APK**](DOWNLOAD.md) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
+[**Download themed Android build**](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15806428878) · [**Open website**](https://vitalguard.wasmer.app/) · [**User guide**](docs/USER_GUIDE.md) · [**Downloads**](DOWNLOAD.md)
 
 </div>
 
@@ -32,6 +32,20 @@ VitalGuard Pro brings a fictional ICU command center, patient care planning, con
 - Support real-time external test telemetry.
 
 ## Website interface
+
+### Forest & Ivory theme (8.3.0)
+
+The original ICU simulator, login, hospital training portal, connected ICU, external telemetry and ECG bench lab retain their existing layouts, controls and animations. The updated visual identity uses forest green (`#193A2C`), lime (`#D9F36B`) and warm ivory (`#F5F5ED`). New simulator sessions default to light mode; saved theme preferences are retained. The Android preview uses the same bundled HTML interface. Backend, database, role permissions and educational-use boundaries are unchanged.
+
+**Verified theme build:** [PR #7](https://github.com/Shahid-Tan/VitalGuard_Pro/pull/7) · [Aurora checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366) · [Cross-platform checks](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106265). Seven jobs passed; the PostgreSQL-enabled suite passed 34 tests and cross-platform passed 33 with one skip. Android APK signature verification, browser ward transfers, viewer restrictions, report download filename, and extracted website ZIP startup passed.
+
+| Theme preview artifact | Download (GitHub sign-in required; artifacts expire) |
+| --- | --- |
+| Android APK | [Forest & Ivory Android build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15806428878) |
+| Website deployment ZIP | [Forest & Ivory website build](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15807452709) |
+
+The existing `v8.3.0-preview` release predates the theme and is retained by the release workflow. The above build artifacts are the verified theme previews, not replacements for the historical release assets. The public Wasmer deployment and physical-device installation have not been verified. Existing screenshots below show the historical 7.3.0 interface.
+
 
 <!-- SCREENSHOT_GALLERY_START -->
 Actual local 7.3.0 browser captures using fictional patients and synthetic test signals. These do not establish a live hospital connection or public deployment.
@@ -106,8 +120,8 @@ The telemetry path is deliberately isolated from virtual patient beds and the cl
 
 ### Android
 
-1. [Download the current preview APK](DOWNLOAD.md).
-2. Verify the matching checksum in [Downloads](DOWNLOAD.md).
+1. [Download the themed preview APK artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15806428878) and extract it. Historical releases remain in [Downloads](DOWNLOAD.md).
+2. Verify the checksum supplied with the build artifact; for historical release downloads use their matching checksums in [Downloads](DOWNLOAD.md).
 3. Install using Android's normal installer. Keep Play Protect enabled.
 4. Open the sample workspace. The menu includes a browser shortcut to external test telemetry.
 
@@ -128,7 +142,7 @@ Open http://127.0.0.1:8080 for the simulator, /live for connected training, /hos
 
 ### Deployment
 
-Use the direct website ZIP from [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
+For the new theme, use the [verified website build artifact](https://github.com/Shahid-Tan/VitalGuard_Pro/actions/runs/47263106366/artifacts/15807452709). Historical website ZIPs remain in [Downloads](DOWNLOAD.md). If downloading via Actions, extract the outer artifact once; upload the inner ZIP (main.py and requirements.txt at its root). In a Python deployment environment use `pip install -r requirements.txt` and `python main.py`. Confirm `/api/version` returns 8.3.0. Hospital administrator activation requires an owner-configured private setup token and persistent storage; see [engineering handover](docs/CODEX_HANDOVER.md) and [privacy](PRIVACY.md).
 
 ## Live test-signal demonstration
 
